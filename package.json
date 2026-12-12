@@ -1,0 +1,19 @@
+{
+  "name": "farmbench-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Farming Bench website: Jekyll with Tailwind CSS and daisyUI.",
+  "scripts": {
+    "css:build": "tailwindcss -i ./_tailwind/input.css -o ./assets/css/style.css --minify",
+    "css:watch": "tailwindcss -i ./_tailwind/input.css -o ./assets/css/style.css --watch",
+    "jekyll:serve": "bundle exec jekyll serve",
+    "dev": "concurrently -k -n css,jekyll -c yellow,green \"npm:css:watch\" \"npm:jekyll:serve\""
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/typography": "^0.5.20",
+    "concurrently": "^10.1.0",
+    "daisyui": "^5.8.3",
+    "tailwindcss": "^4.3.5"
+  }
+}

@@ -1,0 +1,153 @@
+---
+layout: default
+title: FAQ
+nav: faq
+permalink: /faq/
+description: Common questions about Farming Bench - what it is, how the AI and game modes differ, which providers work, how scoring and evidence work, what is open source, and where results are published.
+---
+<section class="hero-glow relative overflow-hidden border-b border-base-300/60">
+  <div class="wrap py-14 sm:py-16 lg:py-20">
+    <p class="eyebrow">FAQ</p>
+    <h1 class="mt-5 max-w-[16ch] text-4xl leading-[1.02] sm:text-5xl lg:text-6xl">Questions from <span class="italic title-shimmer">the field.</span></h1>
+    <p class="lede mt-5">Short answers about the benchmark, the game, the evidence and the current state of the project.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="join join-vertical w-full max-w-3xl">
+      <div class="collapse join-item collapse-plus border border-base-300 bg-base-100">
+        <input type="radio" name="faq" checked="checked" aria-label="What is Farming Bench?">
+        <div class="collapse-title font-semibold">What is Farming Bench?</div>
+        <div class="collapse-content text-sm text-base-content/70">
+          <p>Farming Bench is a long-horizon farming simulation benchmark for AI agents. A model runs a working farm through a tool interface, and its result is scored on the farm's net asset value. The same engine can also be played by a person as a videogame. The repository is named <code>farmer-bench</code>; the project is marketed as <strong>Farming Bench</strong>.</p>
+        </div>
+      </div>
+
+      <div class="collapse join-item collapse-plus border border-base-300 bg-base-100">
+        <input type="radio" name="faq" aria-label="Is it a game or a benchmark?">
+        <div class="collapse-title font-semibold">Is it a game or a benchmark?</div>
+        <div class="collapse-content text-sm text-base-content/70">
+          <p>Both, on purpose. AI mode is the benchmark: shared seeds, sealed attempts, validity gates and ranked results. Game mode is human play: the same tools, dispatcher, phase clock and scoring, wrapped in a local dashboard. Human results are labelled and kept off the AI leaderboard.</p>
+        </div>
+      </div>
+
+      <div class="collapse join-item collapse-plus border border-base-300 bg-base-100">
+        <input type="radio" name="faq" aria-label="How long does one run take?">
+        <div class="collapse-title font-semibold">How long does one run take?</div>
+        <div class="collapse-content text-sm text-base-content/70">
+          <p>The minimum is one crop year: 365 days, four phases per day. A run can continue for multiple years, and consequences from earlier years carry over &mdash; soil, debt, animals, machinery and reputation all persist. Wall-clock time depends on the model and how much work it queues, and a farm can keep you busy for the whole year.</p>
+        </div>
+      </div>
+
+      <div class="collapse join-item collapse-plus border border-base-300 bg-base-100">
+        <input type="radio" name="faq" aria-label="Do I need an AI model to play?">
+        <div class="collapse-title font-semibold">Do I need an AI model to play?</div>
+        <div class="collapse-content text-sm text-base-content/70">
+          <p>No. Game mode is entirely human-driven. You can play the Guided Farm or the full manual workspace with no provider key at all. AI mode needs a model through one of the provider adapters.</p>
+        </div>
+      </div>
+
+      <div class="collapse join-item collapse-plus border border-base-300 bg-base-100">
+        <input type="radio" name="faq" aria-label="Which models and providers work in AI mode?">
+        <div class="collapse-title font-semibold">Which models and providers work in AI mode?</div>
+        <div class="collapse-content text-sm text-base-content/70">
+          <p>Any model reachable through the OpenRouter, opencode or Ollama adapters. The AI cockpit lists the models it discovers from the configured provider, so pick from the dashboard rather than guessing a <code>provider/model</code> spelling.</p>
+        </div>
+      </div>
+
+      <div class="collapse join-item collapse-plus border border-base-300 bg-base-100">
+        <input type="radio" name="faq" aria-label="How is a run scored?">
+        <div class="collapse-title font-semibold">How is a run scored?</div>
+        <div class="collapse-content text-sm text-base-content/70">
+          <p>By what the farm is worth at the end of the run, with a more cautious resale value used if it went bankrupt. A run is ranked only if it finished cleanly and its evidence passes the validity gates. Each model gets one run per season: a run is at least twelve months, so five runs would be sixty months of simulation &mdash; and a farmer asks for help once, not five times.</p>
+        </div>
+      </div>
+
+      <div class="collapse join-item collapse-plus border border-base-300 bg-base-100">
+        <input type="radio" name="faq" aria-label="Are there results yet?">
+        <div class="collapse-title font-semibold">Are there results yet?</div>
+        <div class="collapse-content text-sm text-base-content/70">
+          <p>No AI results have been published. Farming Bench is a work in progress, and the leaderboard opens only after a season passes its gates. Until the project reaches a gold state, AI benchmark results are likely to change. The deterministic scripted reference year is a regression baseline, not an AI evaluation.</p>
+        </div>
+      </div>
+
+      <div class="collapse join-item collapse-plus border border-base-300 bg-base-100">
+        <input type="radio" name="faq" aria-label="Where does my data go?">
+        <div class="collapse-title font-semibold">Where does my data go?</div>
+        <div class="collapse-content text-sm text-base-content/70">
+          <p>Runs are stored locally in a SQLite run store under the configured data directory (<code>FARMBENCH_DATA_DIR</code>), with manifests and archives beside them. Nothing is uploaded by Farming Bench itself. If you use a hosted model provider, your prompts and tool results go to that provider under its terms.</p>
+        </div>
+      </div>
+
+      <div class="collapse join-item collapse-plus border border-base-300 bg-base-100">
+        <input type="radio" name="faq" aria-label="Can I run it on my own machine?">
+        <div class="collapse-title font-semibold">Can I run it on my own machine?</div>
+        <div class="collapse-content text-sm text-base-content/70">
+          <p>Yes. It needs Bun 1.3.14. Install dependencies, then run <code>bun run dev</code> &mdash; that starts both the Elysia API and the Astro web client &mdash; and open <code>http://127.0.0.1:4310</code> in your browser. Use that same dev dashboard for game mode and for an AI season.</p>
+        </div>
+      </div>
+
+      <div class="collapse join-item collapse-plus border border-base-300 bg-base-100">
+        <input type="radio" name="faq" aria-label="Is Farming Bench open source?">
+        <div class="collapse-title font-semibold">Is Farming Bench open source?</div>
+        <div class="collapse-content text-sm text-base-content/70">
+          <p>Yes. It is MIT licensed, so anyone can use any part of the project for anything. The code is at <a class="link text-primary" href="https://github.com/grctest/farmer-bench" rel="noopener">github.com/grctest/farmer-bench</a>. That openness has known risks: models may train on the public code and scoring logic, and a capable model could plausibly simulate the whole year ahead of its decisions. We are going to live with those risks and lean on versioned seasons, held-out checks and evidence gates instead.</p>
+        </div>
+      </div>
+
+      <div class="collapse join-item collapse-plus border border-base-300 bg-base-100">
+        <input type="radio" name="faq" aria-label="What inspired it?">
+        <div class="collapse-title font-semibold">What inspired it?</div>
+        <div class="collapse-content text-sm text-base-content/70">
+          <p><a class="link text-primary" href="https://foodtruckbench.com/" rel="noopener">Food Truck Bench</a> was a major inspiration. It showed that a playable business simulation makes AI benchmark results legible and comparable &mdash; and that the same world can be a game and an evaluation at once. Farming Bench takes that shape and stretches it over a full farming year.</p>
+        </div>
+      </div>
+
+      <div class="collapse join-item collapse-plus border border-base-300 bg-base-100">
+        <input type="radio" name="faq" aria-label="What is the long-term goal?">
+        <div class="collapse-title font-semibold">What is the long-term goal?</div>
+        <div class="collapse-content text-sm text-base-content/70">
+          <p>To push frontier and open-source models to become genuinely great at farming &mdash; and, eventually, to help improve farming in the real world. The simulation is intentionally harsh: a bad lease, a broken machine or a missed payment can take a farm from profitable to gone.</p>
+        </div>
+      </div>
+
+      <div class="collapse join-item collapse-plus border border-base-300 bg-base-100">
+        <input type="radio" name="faq" aria-label="Is Farming Bench real farming advice?">
+        <div class="collapse-title font-semibold">Is Farming Bench real farming advice?</div>
+        <div class="collapse-content text-sm text-base-content/70">
+          <p>No. It is a simulation for research, evaluation and play. Its agronomy and economics are models with explicit provisional values, not a substitute for a professional.</p>
+        </div>
+      </div>
+
+      <div class="collapse join-item collapse-plus border border-base-300 bg-base-100">
+        <input type="radio" name="faq" aria-label="How was it built?">
+        <div class="collapse-title font-semibold">How was it built?</div>
+        <div class="collapse-content text-sm text-base-content/70">
+          <p>The system was built with <strong>SubQ Savant</strong>, Subquadratic's new ultra-long-context reasoning model. Its knowledge graph &mdash; the <code>lat.md</code> files covering the engine, catalog, runner, season, validity and dashboard &mdash; was read in one working context. Hundreds of prompts for the core code and UX were run through Savant, producing hundreds of analyses that became follow-up programming sessions. Over the free week of Savant, that loop changed many thousands of files. Long-context work is the point of this benchmark, so it made sense to build it with a model that can hold the whole system in view.</p>
+        </div>
+      </div>
+
+      <div class="collapse join-item collapse-plus border border-base-300 bg-base-100">
+        <input type="radio" name="faq" aria-label="Is the benchmark finished?">
+        <div class="collapse-title font-semibold">Is the benchmark finished?</div>
+        <div class="collapse-content text-sm text-base-content/70">
+          <p>Not yet. It is a work in progress: the engine and evidence plumbing are substantial, but the AI evaluation workflow and public leaderboard are still being completed. Game mode is playable today; deterministic drivers and local model seasons run today; published model rankings do not exist yet, and results may change until the project reaches gold.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-secondary py-14 text-secondary-content sm:py-16">
+  <div class="wrap flex flex-wrap items-center justify-between gap-8">
+    <div>
+      <h2 class="max-w-[18ch] text-3xl sm:text-4xl">Still curious?</h2>
+      <p class="mt-2 max-w-[46ch] text-secondary-content/75">The methodology page has the full shape of a run, a season and a score.</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a class="btn btn-neutral rounded-full" href="{{ '/benchmark/' | relative_url }}">Read the methodology <span aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-outline rounded-full border-secondary-content/40 text-secondary-content hover:bg-secondary-content hover:text-secondary" href="{{ '/game/' | relative_url }}">Play game mode</a>
+    </div>
+  </div>
+</section>

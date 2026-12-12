@@ -1,0 +1,77 @@
+{%- assign page_title = page.title | default: site.title -%}
+{%- assign page_description = page.description | default: site.description | strip -%}
+{%- assign has_canonical = false -%}
+{%- if site.url and site.url != "" -%}{%- assign has_canonical = true -%}{%- endif -%}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>
+    {%- if page.title -%}
+      {{ page.title }} · {{ site.title }}
+    {%- else -%}
+      {{ site.title }} · {{ site.tagline }}
+    {%- endif -%}
+  </title>
+  <meta name="description" content="{{ page_description | escape }}">
+  <meta name="author" content="{{ site.author | default: site.title | escape }}">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#f7f2e7">
+  {% if has_canonical -%}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% endif -%}
+
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:description" content="{{ page_description | escape }}">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  {% if has_canonical -%}
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  {% endif -%}
+  {% if page.layout == 'post' and page.date -%}
+  <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+  {% endif -%}
+
+  <meta name="twitter:card" content="{% if has_canonical and site.og_image %}summary_large_image{% else %}summary{% endif %}">
+  <meta name="twitter:site" content="@FarmingBench">
+  <meta name="twitter:creator" content="@FarmingBench">
+  <meta name="twitter:title" content="{{ page_title | escape }}">
+  <meta name="twitter:description" content="{{ page_description | escape }}">
+  {% if has_canonical and site.og_image -%}
+  <meta property="og:image" content="{{ site.og_image | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Farming Bench - the AI benchmark for agriculture">
+  <meta name="twitter:image" content="{{ site.og_image | absolute_url }}">
+  <meta name="twitter:image:alt" content="Farming Bench - the AI benchmark for agriculture">
+  {% endif -%}
+
+  <link rel="icon" href="{{ '/assets/img/favicon-32.png' | relative_url }}" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+
+  {% if page.layout == 'post' -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ page_description | jsonify }},
+    "datePublished": "{{ page.date | date_to_xmlschema }}",
+    "author": { "@type": "Organization", "name": "Farming Bench", "url": "https://x.com/FarmingBench" },
+    "publisher": { "@type": "Organization", "name": "Farming Bench" }{% if has_canonical %},
+    "mainEntityOfPage": { "@type": "WebPage", "@id": {{ page.url | absolute_url | jsonify }} }{% endif %}
+  }
+  </script>
+  {% else -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": {{ site.title | jsonify }},
+    "description": {{ site.description | strip | jsonify }},
+    "publisher": { "@type": "Organization", "name": "Farming Bench", "url": "https://x.com/FarmingBench" }
+  }
+  </script>
+  {% endif -%}
+</head>

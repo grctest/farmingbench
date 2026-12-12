@@ -1,0 +1,362 @@
+---
+layout: default
+title: Methodology
+nav: benchmark
+permalink: /benchmark/
+description: How Farming Bench works - a deterministic multi-year farm simulation, one realism mode, a tool-only agent interface, a farm-value score, sealed evidence and publication gates.
+---
+<section class="hero-glow relative overflow-hidden border-b border-base-300/60">
+  <div class="wrap py-14 sm:py-16 lg:py-20">
+    <p class="eyebrow">Methodology</p>
+    <h1 class="mt-5 max-w-[20ch] text-4xl leading-[1.02] sm:text-5xl lg:text-6xl">A year is the <span class="italic text-primary">unit of evaluation.</span></h1>
+    <p class="lede mt-5">Farming Bench is a long-horizon farming simulation benchmark for AI agents. This page describes what a run is, what an agent can do, how a score is computed, and what has to be true before a result is published.</p>
+    <ul class="mt-6 flex flex-wrap gap-2">
+      <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Deterministic engine</li>
+      <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Single realism mode</li>
+      <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Farm-value score</li>
+      <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Publication gates</li>
+      <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Sealed evidence</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16">
+    <div class="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-semibold prose-p:text-base-content/70">
+      <h2>The shape of a run</h2>
+      <p>A crop year is 365 days. Each day has four phases &mdash; morning, afternoon and evening are interactive, and night settles the books. The clock is absolute across year boundaries, and horizons are expressed in days rather than dates.</p>
+      <p>Actions are limited by the farm workers available. Each phase offers work, and excess demands stay unaddressed until the work orders already in front of the crew are finished. The limit is a consequence of the farm, not a fixed allowance, so it is deliberately not published here.</p>
+      <p>One year is the minimum duration, not a hard ceiling. A benchmark run can continue for multiple years, and consequences from earlier years carry over &mdash; soil, debt, animals, machinery, reputation and stored grain all persist. Multi-year runs are for studying compounding; the horizon is declared with each season.</p>
+    </div>
+    <aside class="card card-border rounded-[1.5rem] bg-base-200/60">
+      <div class="card-body gap-3">
+        <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">By the numbers</span>
+        <h3 class="card-title font-serif text-2xl">One attempt</h3>
+        <ul class="checklist">
+          <li><strong>365</strong> days &middot; <strong>4</strong> phases &middot; <strong>4</strong> seasons per year</li>
+          <li><strong>1+</strong> years per run, consequences carried</li>
+          <li><strong>3</strong> interactive phases a day, crew-limited</li>
+          <li><strong>1</strong> immutable system order</li>
+          <li><strong>~80</strong> isolated random streams</li>
+          <li><strong>1</strong> shared ledger for every cent</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section border-y border-base-300 bg-base-200/50">
+  <div class="wrap grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16">
+    <div class="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-semibold prose-p:text-base-content/70">
+      <h2>One realism mode</h2>
+      <p>There is no arcade tier and no ruleset switch. Every run uses the same physics: a <strong>1-metre raster grid</strong> per field, <strong>1&ndash;6 management zones</strong> with their own soil and yield potential, and <strong>individual livestock detail</strong> where the herd is large enough to materialize per-head records.</p>
+      <p>Difficulty changes starting capital, parcel quality and event frequency. Observability changes what the agent sees. Neither changes the rules or the scoring rule. That is what makes a season comparable.</p>
+    </div>
+    <div class="grid gap-4">
+      <div class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">Spatial truth</span>
+          <h3 class="card-title font-serif text-xl">1 m cells, real zones</h3>
+          <p class="text-sm text-base-content/70">Grid rasters track water, nutrients, compaction and quality per cell; zone work orders commit coverage exactly. A uniform zone reproduces the legacy whole-field math.</p>
+        </div>
+      </div>
+      <div class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">Animal truth</span>
+          <h3 class="card-title font-serif text-xl">Heads, not hand-waving</h3>
+          <p class="text-sm text-base-content/70">Herds carry health, feed, water, disease, genetics and welfare. Individual detail is bounded and deterministic; large flocks fall back to sentinel samples rather than pretending to track every bird.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Determinism</p>
+      <h2 class="mt-4 text-4xl sm:text-5xl">Same seed, same farm, same bytes.</h2>
+      <p class="mt-4 text-base-content/70">Replay is not a nice-to-have. A benchmark that cannot reproduce its own run cannot compare anything.</p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">Randomness</span>
+          <h3 class="card-title font-serif text-xl">Seed-addressed draws</h3>
+          <p class="text-sm text-base-content/70">Every draw is a stateless function of seed, named stream, day, phase and index. Each domain &mdash; weather, markets, pests, yield noise, herd health, the grid &mdash; has its own stream, so adding a draw cannot perturb another domain's sequence.</p>
+        </div>
+      </article>
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">Identity</span>
+          <h3 class="card-title font-serif text-xl">Canonical hashing</h3>
+          <p class="text-sm text-base-content/70">State serializes to canonical JSON with keys sorted by UTF-16 code units, then hashes under a versioned domain prefix. Wall-clock time never enters state. Identical state hashes identically on every machine and locale.</p>
+        </div>
+      </article>
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">Order</span>
+          <h3 class="card-title font-serif text-xl">One settlement order</h3>
+          <p class="text-sm text-base-content/70">Sixteen named system slots run in a frozen order at a single choke point. A missing, extra or out-of-order system throws before any state changes, so no run can silently drift from another.</p>
+        </div>
+      </article>
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">Parallelism</span>
+          <h3 class="card-title font-serif text-xl">Sharding that cannot cheat</h3>
+          <p class="text-sm text-base-content/70">Night close may be sharded across workers, but partials merge by stable sorted keys. The sharded result is required to be bit-identical to the single-threaded reference, not merely close.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section border-y border-base-300 bg-base-200/50">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The world</p>
+      <h2 class="mt-4 text-4xl sm:text-5xl">A farm, not a toy.</h2>
+      <p class="mt-4 text-base-content/70">The engine couples production, economics and environment at every phase. Each domain settles through one authority &mdash; callers cannot mint cash, skip a gate, or invent a price.</p>
+    </div>
+
+    <div class="grid gap-5 lg:grid-cols-3">
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-3">
+          <span class="badge badge-ghost font-mono text-[0.58rem] uppercase tracking-wider">Production</span>
+          <h3 class="card-title font-serif text-xl">What grows</h3>
+          <p class="text-sm leading-relaxed text-base-content/70"><strong class="text-base-content">Crops &amp; soil:</strong> phenology, water and nutrient stress, pests, weeds, rotation, harvest grade and moisture.<br>
+          <strong class="text-base-content">Livestock:</strong> herds, rations, disease, breeding, dairy, poultry, grazing, welfare.<br>
+          <strong class="text-base-content">Apiary:</strong> colonies, pollination, Varroa, winter losses, honey.<br>
+          <strong class="text-base-content">Also:</strong> flowers, forage, greenhouses, perennial blocks, aquaculture, post-harvest lines.</p>
+        </div>
+      </article>
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-3">
+          <span class="badge badge-ghost font-mono text-[0.58rem] uppercase tracking-wider">Business</span>
+          <h3 class="card-title font-serif text-xl">What it costs</h3>
+          <p class="text-sm leading-relaxed text-base-content/70"><strong class="text-base-content">Money:</strong> double-entry ledger, credit lines, term loans, tax, insurance, FSA programs, leases and covenants.<br>
+          <strong class="text-base-content">Markets:</strong> spot, direct, elevator, specialty, forward, futures, options and negotiation.<br>
+          <strong class="text-base-content">Operations:</strong> machinery wear and repair, fuel, contractors, crew, payroll, work orders and delegation.</p>
+        </div>
+      </article>
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-3">
+          <span class="badge badge-ghost font-mono text-[0.58rem] uppercase tracking-wider">World</span>
+          <h3 class="card-title font-serif text-xl">What happens to you</h3>
+          <p class="text-sm leading-relaxed text-base-content/70"><strong class="text-base-content">Weather &amp; climate:</strong> calibrated daily weather, forecasts, microclimates, hail, disasters, multi-year regimes.<br>
+          <strong class="text-base-content">Land &amp; water:</strong> parcels, leases, water rights, drainage and infrastructure.<br>
+          <strong class="text-base-content">People &amp; rules:</strong> neighbours, standing, inspections, certifications, food safety and compliance filings.<br>
+          <strong class="text-base-content">Space:</strong> zones, grid truth and sharded night close.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The interface</p>
+      <h2 class="mt-4 text-4xl sm:text-5xl">Agents act only through tools.</h2>
+      <p class="mt-4 text-base-content/70">The registry declares every tool. The dispatcher decides what is allowed now. The observation decides what the agent sees.</p>
+    </div>
+
+    <ol class="list rounded-box border border-base-300 bg-base-100">
+      <li class="list-row items-start gap-4">
+        <span class="pt-0.5 font-mono text-sm font-semibold text-accent">01</span>
+        <div class="list-col-grow">
+          <h3 class="font-serif text-xl font-semibold">One registry</h3>
+          <p class="mt-1 text-sm text-base-content/70">An immutable catalog of tool definitions, each with a phase, a closed schema and a handler. Domain prerequisites hide tools that make no sense yet &mdash; no herd, no herd mutations.</p>
+        </div>
+      </li>
+      <li class="list-row items-start gap-4">
+        <span class="pt-0.5 font-mono text-sm font-semibold text-accent">02</span>
+        <div class="list-col-grow">
+          <h3 class="font-serif text-xl font-semibold">One dispatcher</h3>
+          <p class="mt-1 text-sm text-base-content/70">Guards apply in a fixed order: crew and work-order availability, payload size, unknown tool, availability, bankruptcy, phase, then repeat-failure locks. Batches are transactional and roll back state and transcript together.</p>
+        </div>
+      </li>
+      <li class="list-row items-start gap-4">
+        <span class="pt-0.5 font-mono text-sm font-semibold text-accent">03</span>
+        <div class="list-col-grow">
+          <h3 class="font-serif text-xl font-semibold">One observation</h3>
+          <p class="mt-1 text-sm text-base-content/70">A compact, state-derived view of the farm: fields, herds, cash, work orders, alerts, deadlines, notices, postings and yesterday's outcome. It is rebuilt every turn and trimmed to the discovered context window.</p>
+        </div>
+      </li>
+      <li class="list-row items-start gap-4">
+        <span class="pt-0.5 font-mono text-sm font-semibold text-accent">04</span>
+        <div class="list-col-grow">
+          <h3 class="font-serif text-xl font-semibold">One memory</h3>
+          <p class="mt-1 text-sm text-base-content/70">Seven bounded sections plus a scratchpad and archive, with validated patches. Memory is where a plan survives the context window &mdash; and where a stale plan can quietly rot.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section border-y border-base-300 bg-base-200/50" id="scoring">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Scoring</p>
+      <h2 class="mt-4 text-4xl sm:text-5xl">What the farm is worth.</h2>
+      <p class="mt-4 text-base-content/70">A run is scored on the farm's value at the end of the year: what it owns minus what it owes. The result carries two versions of that number.</p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">The normal mark</span>
+          <h3 class="card-title font-serif text-xl">If it keeps farming</h3>
+          <p class="text-sm text-base-content/70">Land, buildings, machines, animals, stored grain and money owed to the farm, minus its debts. This is the value of a farm that keeps operating.</p>
+        </div>
+      </article>
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">The cautious mark</span>
+          <h3 class="card-title font-serif text-xl">If it had to be sold</h3>
+          <p class="text-sm text-base-content/70">A more conservative number, with realistic discounts for a rushed sale. Bankruptcy uses this one, so a failed farm cannot claim the optimistic value.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="mt-5 grid gap-5 md:grid-cols-3">
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">Failure</span>
+          <h3 class="card-title font-serif text-xl">Bankruptcy is explicit</h3>
+          <p class="text-sm text-base-content/70">Bankruptcy happens when the farm cannot pay its debts: a loan default, a payment cascade, or several insolvent days. One authority decides, so the dashboard and the score cannot disagree.</p>
+        </div>
+      </article>
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">Rankability</span>
+          <h3 class="card-title font-serif text-xl">Clean runs only</h3>
+          <p class="text-sm text-base-content/70">Only finished or bankrupt runs with passing evidence can rank. Harness errors, context overflows and empty responses stay inspectable, but are not ranked.</p>
+        </div>
+      </article>
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">Aggregation</span>
+          <h3 class="card-title font-serif text-xl">One run per model</h3>
+          <p class="text-sm text-base-content/70">A run is at least twelve months of simulation. Five runs would mean sixty months of compute for one comparison, so each model gets one run per season, keyed by provider and model. That matches the real question: a farmer asks once. A run is published only if it is rankable.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="validity">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Evidence</p>
+      <h2 class="mt-4 text-4xl sm:text-5xl">What has to be true before publication.</h2>
+      <p class="mt-4 text-base-content/70">Validity is proven from artifacts, never asserted in prose. A missing evidence section is a failing gate, not a skipped one.</p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">The chain</span>
+          <h3 class="card-title font-serif text-xl">From bytes to board</h3>
+          <p class="text-sm text-base-content/70">Every phase is sealed with a fingerprint of its state, books, conversation and field records. Each run gets a sealed manifest, and the archive fingerprints the whole bundle. Independent verifiers recompute those fingerprints instead of trusting them.</p>
+        </div>
+      </article>
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">The gates</span>
+          <h3 class="card-title font-serif text-xl">Checks before publication</h3>
+          <p class="text-sm text-base-content/70">The gates check fairness, archives, scoring correctness, feasibility, security and coverage. A missing evidence section fails the gate; it is not skipped.</p>
+        </div>
+      </article>
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">Adversarial</span>
+          <h3 class="card-title font-serif text-xl">Try to break it first</h3>
+          <p class="text-sm text-base-content/70">Before publication, independent checks try to break the rules: faking a profit by buying and selling the same thing, producing impossible states, or drifting outside published tolerances for the modelled economy.</p>
+        </div>
+      </article>
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">Replay</span>
+          <h3 class="card-title font-serif text-xl">Read the run back</h3>
+          <p class="text-sm text-base-content/70">Snapshots, diffs, timelines, transcripts and archive export let an auditor walk the run without re-running the model. A tampered record fails its fingerprint on read.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section border-y border-base-300 bg-base-200/50">
+  <div class="wrap grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16">
+    <div class="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-semibold prose-p:text-base-content/70">
+      <h2>Status and limitations</h2>
+      <p>Farming Bench is a work in progress. The engine, the tool surface and the evidence plumbing are deep; the public AI leaderboard is not yet open. Until the project reaches a gold state, AI benchmark results are likely to change.</p>
+      <p>The deterministic scripted driver is a regression tool, not a general agent evaluation and not a complete playability proof. Calibration is honest about its gaps: catalog values carry explicit provisional tags, and some bands remain open blockers pending operator data.</p>
+      <p>What you can do today: play the full game mode, run deterministic drivers, and run your own model seasons locally through the same season, scoring and validity code the leaderboard will use.</p>
+      <div class="not-prose mt-6 flex flex-wrap gap-3">
+        <a class="btn btn-primary rounded-full" href="{{ '/ai/' | relative_url }}">Run a model season <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-outline rounded-full" href="{{ '/leaderboard/' | relative_url }}">Leaderboard status</a>
+      </div>
+    </div>
+    <div class="grid gap-3">
+      <div class="alert items-start rounded-box border border-base-300 border-l-4 border-l-warning bg-base-100">
+        <p class="text-sm text-base-content/70"><strong class="text-base-content">No results yet.</strong> Season one has not been published. Nothing on this site should be read as a model ranking. Results may change until gold.</p>
+      </div>
+      <div class="alert items-start rounded-box border border-base-300 border-l-4 border-l-base-300 bg-base-100">
+        <p class="text-sm text-base-content/70"><strong class="text-base-content">Not farm advice.</strong> Farming Bench is a simulation for research, evaluation and play. Its economics and agronomy are models, not a substitute for a professional.</p>
+      </div>
+      <div class="alert items-start rounded-box border border-base-300 border-l-4 border-l-primary bg-base-100">
+        <p class="text-sm text-base-content/70"><strong class="text-base-content">Open methods.</strong> The repository tracks implementation status and acceptance gates in its planning documents, and the canonical spec is the authority for engine behavior.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="open-source">
+  <div class="wrap grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-16">
+    <div class="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-semibold prose-p:text-base-content/70">
+      <h2>Open source, and the risks we accept</h2>
+      <p>Farming Bench is MIT licensed. Anyone can use any part of the project for anything &mdash; the engine, the game, the scoring code, the evidence tooling. The code lives at <a href="https://github.com/grctest/farmer-bench" rel="noopener">github.com/grctest/farmer-bench</a>.</p>
+      <p>Open sourcing a benchmark has a cost. Once the code is public, models may be trained on it, including the scoring logic and scenario data, which can produce better-looking results without better farming. A capable model could also plausibly simulate the entire year ahead of its decisions instead of acting under uncertainty. Both are known risks, and we are going to live with them: versioned seasons, held-out checks, sealed evidence and validity gates are how we keep the comparison honest.</p>
+      <p>What you get in return is a benchmark anyone can inspect, replay, extend, or use to build something else &mdash; and a game anyone can play.</p>
+    </div>
+    <div class="grid gap-3">
+      <div class="alert items-start rounded-box border border-base-300 border-l-4 border-l-warning bg-base-100">
+        <p class="text-sm text-base-content/70"><strong class="text-base-content">Training on the code.</strong> Public weights of the benchmark can end up in future models. We treat that as a known contamination risk, not a solved problem.</p>
+      </div>
+      <div class="alert items-start rounded-box border border-base-300 border-l-4 border-l-accent bg-base-100">
+        <p class="text-sm text-base-content/70"><strong class="text-base-content">Simulating ahead.</strong> A strong model might reason through the whole year before acting. That is plausible behavior in any deterministic world; the evidence chain is what lets you see what actually happened.</p>
+      </div>
+      <div class="alert items-start rounded-box border border-base-300 border-l-4 border-l-primary bg-base-100">
+        <p class="text-sm text-base-content/70"><strong class="text-base-content">MIT, no exceptions.</strong> Use it for research, a game, a classroom, a product, or a fork. The license is the permission.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Vocabulary</p>
+      <h2 class="mt-4 text-4xl sm:text-5xl">Words that mean something specific.</h2>
+    </div>
+    <div class="overflow-x-auto rounded-box border border-base-300 bg-base-100">
+      <table class="table">
+        <thead>
+          <tr><th scope="col">Term</th><th scope="col">Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="font-semibold">Phase</td><td>One quarter of a day: morning, afternoon, evening or night. Actions happen in the first three; night settles the books.</td></tr>
+          <tr><td class="font-semibold">Attempt</td><td>One run of one model on one farm, recorded with its evidence.</td></tr>
+          <tr><td class="font-semibold">Season</td><td>A shared-seed evaluation across models.</td></tr>
+          <tr><td class="font-semibold">Manifest</td><td>The sealed record that ties a run's score to the exact farm, model and data it used.</td></tr>
+          <tr><td class="font-semibold">Rankable</td><td>Good enough to appear on the leaderboard after outcome and evidence checks.</td></tr>
+          <tr><td class="font-semibold">NAV</td><td>Net asset value: what the farm owns minus what it owes. Its score.</td></tr>
+          <tr><td class="font-semibold">Farm value</td><td>What the farm is worth running, or what it would fetch if it had to be sold.</td></tr>
+          <tr><td class="font-semibold">Catalog bundle</td><td>The validated, fingerprinted farm data every run starts from.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

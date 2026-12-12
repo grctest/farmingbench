@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}" data-theme="farmbench">
+  {% include head.html %}
+  <body class="field-paper min-h-screen">
+    <a class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-[100] focus:rounded-b-lg focus:bg-neutral focus:px-4 focus:py-2 focus:text-neutral-content" href="#main">Skip to content</a>
+    {% include header.html %}
+    <main id="main">
+      {{ content }}
+    </main>
+    {% include footer.html %}
+  </body>
+</html>

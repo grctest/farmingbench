@@ -1,0 +1,58 @@
+<footer class="mt-0 bg-neutral text-neutral-content">
+  <div class="footer sm:footer-horizontal wrap gap-10 py-14">
+    <aside class="max-w-xs">
+      <a class="mb-4 flex items-center gap-2 font-serif text-xl font-semibold" href="{{ '/' | relative_url }}">
+        <img class="size-9 rounded-full ring-1 ring-neutral-content/20" src="{{ '/assets/img/logo-circle-128.png' | relative_url }}" alt="" width="36" height="36">
+        Farming Bench
+      </a>
+      <p class="text-sm text-neutral-content/60">{{ site.tagline }}. One deterministic engine, played by models or by people.</p>
+      <a class="badge badge-lg badge-outline mt-4 gap-2 border-neutral-content/25 font-mono text-[0.6rem] uppercase tracking-wider text-neutral-content/80 hover:border-secondary hover:text-secondary" href="https://subq.ai" rel="noopener">
+        <span class="size-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+        System built with SubQ Savant
+      </a>
+      <a class="mt-3 flex items-center gap-2 font-mono text-[0.62rem] uppercase tracking-wider text-neutral-content/60 hover:text-secondary" href="https://x.com/FarmingBench" rel="noopener">
+        <svg class="size-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg>
+        Follow @FarmingBench
+      </a>
+    </aside>
+
+    <nav>
+      <h6 class="footer-title text-neutral-content/50">Two ways in</h6>
+      <a class="link link-hover" href="{{ '/ai/' | relative_url }}">AI mode</a>
+      <a class="link link-hover" href="{{ '/game/' | relative_url }}">Game mode</a>
+      <a class="link link-hover" href="{{ '/leaderboard/' | relative_url }}">Leaderboard</a>
+    </nav>
+
+    <nav>
+      <h6 class="footer-title text-neutral-content/50">The benchmark</h6>
+      <a class="link link-hover" href="{{ '/benchmark/' | relative_url }}">Methodology</a>
+      <a class="link link-hover" href="{{ '/benchmark/#scoring' | relative_url }}">Scoring &amp; rankability</a>
+      <a class="link link-hover" href="{{ '/benchmark/#validity' | relative_url }}">Validity gates</a>
+      <a class="link link-hover" href="{{ '/catalog/' | relative_url }}">Catalog</a>
+      <a class="link link-hover" href="{{ '/blog/' | relative_url }}">Blog</a>
+      <a class="link link-hover" href="{{ '/faq/' | relative_url }}">FAQ</a>
+    </nav>
+
+    <nav>
+      <h6 class="footer-title text-neutral-content/50">Play locally</h6>
+      <a class="link link-hover" href="{{ '/game/#start' | relative_url }}">Start the dashboard</a>
+      <a class="link link-hover" href="{{ '/ai/#run' | relative_url }}">Run a season</a>
+      <a class="link link-hover" href="https://subq.ai" rel="noopener">SubQ Savant</a>
+    </nav>
+
+    <nav>
+      <h6 class="footer-title text-neutral-content/50">Open source</h6>
+      <a class="link link-hover" href="https://github.com/grctest/farmer-bench" rel="noopener">GitHub repository</a>
+      <a class="link link-hover" href="{{ '/benchmark/#open-source' | relative_url }}">MIT license &amp; known risks</a>
+      <a class="link link-hover" href="https://foodtruckbench.com/" rel="noopener">Inspired by Food Truck Bench</a>
+    </nav>
+  </div>
+
+  <div class="border-t border-neutral-content/15">
+    <div class="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 font-mono text-[0.62rem] uppercase tracking-wider text-neutral-content/60">
+      <p>&copy; {{ 'now' | date: '%Y' }} Farming Bench &middot; MIT licensed</p>
+      <p>Work in progress &middot; AI results may change until gold</p>
+      <p class="text-neutral-content/50">Long horizon. Real consequences.</p>
+    </div>
+  </div>
+</footer>

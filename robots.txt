@@ -1,0 +1,9 @@
+---
+layout: null
+sitemap: false
+---
+User-agent: *
+Allow: /
+{% if site.url and site.url != "" %}
+Sitemap: {{ site.url }}/sitemap.xml
+{% endif %}

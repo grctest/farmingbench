@@ -1,0 +1,274 @@
+---
+layout: default
+title: AI mode
+nav: ai
+permalink: /ai/
+description: "AI mode puts a model behind the wheel of a full Farming Bench year: tool-only agency, shared-seed seasons, sealed evidence and a one-run-per-model leaderboard behind validity gates."
+---
+<section class="hero-glow relative overflow-hidden border-b border-base-300/60">
+  <div class="wrap py-14 sm:py-16 lg:py-20">
+    <p class="eyebrow">AI mode</p>
+    <h1 class="mt-5 max-w-[20ch] text-4xl leading-[1.02] sm:text-5xl lg:text-6xl">Put a model <span class="italic text-primary">behind the wheel.</span></h1>
+    <p class="lede mt-5">An agent plays a full crop year through a real tool interface. No hidden state, no free oracle, no second farm &mdash; just a model, a dispatcher, and 365 days of consequences. A run can continue past the first year, and the farm keeps what earlier years did to it.</p>
+    <ul class="mt-6 flex flex-wrap gap-2">
+      <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Tool-only agency</li>
+      <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Shared seeds</li>
+      <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">One run per model</li>
+      <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Sealed evidence</li>
+      <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Built with SubQ Savant</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16">
+    <div class="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-semibold prose-p:text-base-content/70">
+      <h2>An agent, a farm, a year.</h2>
+      <p>Farming Bench evaluates a model by making it operate a farm. It gets the same opening state as every other model in the season, the same seed set, the same tools and the same rules. The only variable left is its own decision-making.</p>
+      <p>The horizon is deliberately long. The minimum is one crop year &mdash; 365 days, four phases a day &mdash; and a run may continue for more, with earlier years' soil, debt, animals and reputation carried forward. A model has to do more than answer a question: it has to plan, keep commitments, notice when a plan has gone stale, and recover from its own earlier mistakes.</p>
+      <p>Provider adapters normalize model I/O at the boundary: OpenRouter, opencode and Ollama share one contract, so a tool call, token count, latency or classified error means the same thing whichever endpoint served the model.</p>
+    </div>
+
+    <aside class="card card-border rounded-[1.5rem] bg-base-200/60">
+      <div class="card-body gap-4">
+        <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">At a glance</span>
+        <h3 class="card-title font-serif text-2xl">The AI evaluation</h3>
+        <ul class="checklist mt-1">
+          <li><strong>Horizon:</strong> at least one 365-day crop year; multi-year runs carry consequences forward</li>
+          <li><strong>Agency:</strong> registered tools only, phase-gated</li>
+          <li><strong>Providers:</strong> OpenRouter, opencode, Ollama</li>
+          <li><strong>Score:</strong> end-of-run farm value</li>
+          <li><strong>Ranking:</strong> one run per model, rankable only</li>
+          <li><strong>Evidence:</strong> manifest, archive, replay, gates</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section border-y border-base-300 bg-base-200/50">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The loop</p>
+      <h2 class="mt-4 text-4xl sm:text-5xl">How a model plays.</h2>
+      <p class="mt-4 text-base-content/70">Every turn follows the same shape. The farm moves; the agent reads, decides, calls tools, and ends the phase. Then it happens again.</p>
+    </div>
+
+    <ol class="list rounded-box border border-base-300 bg-base-100">
+      <li class="list-row items-start gap-4">
+        <span class="pt-0.5 font-mono text-sm font-semibold text-accent">01</span>
+        <div class="list-col-grow">
+          <h3 class="font-serif text-xl font-semibold">Read the farm</h3>
+          <p class="mt-1 text-sm text-base-content/70">The observation is rebuilt each turn: fields, herds, work orders, cash, deadlines, notices, markets and the previous day's result. Fidelity can be <em>full</em>, <em>noisy</em>, <em>delayed</em> or <em>missing</em> &mdash; a fairness knob, never a rule change.</p>
+        </div>
+      </li>
+      <li class="list-row items-start gap-4">
+        <span class="pt-0.5 font-mono text-sm font-semibold text-accent">02</span>
+        <div class="list-col-grow">
+          <h3 class="font-serif text-xl font-semibold">Decide and call</h3>
+          <p class="mt-1 text-sm text-base-content/70">Actions go through the tool registry. Morning, afternoon and evening are interactive phases; night is settled by the engine and allows no turns. Work is limited by the farm workers available &mdash; excess demands stay unaddressed until the earlier work orders are finished. Batches commit transactionally or roll back whole.</p>
+        </div>
+      </li>
+      <li class="list-row items-start gap-4">
+        <span class="pt-0.5 font-mono text-sm font-semibold text-accent">03</span>
+        <div class="list-col-grow">
+          <h3 class="font-serif text-xl font-semibold">Remember</h3>
+          <p class="mt-1 text-sm text-base-content/70">Plans, commitments, hypotheses, watch items, beliefs, lessons and notes live in seven bounded memory sections, with a scratchpad and an append-only archive. Memory is the agent's only persistence beyond the observation.</p>
+        </div>
+      </li>
+      <li class="list-row items-start gap-4">
+        <span class="pt-0.5 font-mono text-sm font-semibold text-accent">04</span>
+        <div class="list-col-grow">
+          <h3 class="font-serif text-xl font-semibold">Live with it</h3>
+          <p class="mt-1 text-sm text-base-content/70">Every accepted call posts to the same ledger, moves the same inventory and hashes into the same state chain. A bad decision is not discarded at the end of a turn &mdash; it becomes next month's problem.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The world</p>
+      <h2 class="mt-4 text-4xl sm:text-5xl">What the farm throws at it.</h2>
+      <p class="mt-4 text-base-content/70">This is not a quiz about agriculture. It is a working simulation with a full set of coupled systems, and any one of them can ruin the year.</p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-3">
+          <span class="badge badge-ghost font-mono text-[0.58rem] uppercase tracking-wider">Environment</span>
+          <h3 class="card-title font-serif text-xl">Weather, pests &amp; disasters</h3>
+          <p class="text-sm text-base-content/70">Seeded daily weather, seven-day forecasts with honest confidence bands, field microclimates, hail swaths, drought and heat regimes, pest and disease pressure, supply shocks and compound disasters.</p>
+        </div>
+      </article>
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-3">
+          <span class="badge badge-ghost font-mono text-[0.58rem] uppercase tracking-wider">Production</span>
+          <h3 class="card-title font-serif text-xl">Crops &amp; soil</h3>
+          <p class="text-sm text-base-content/70">GDD-driven phenology, stage-specific water stress, nitrogen uptake curves, weed seedbanks, herbicide carryover, rotation memory, harvest moisture and grade, drying and storage.</p>
+        </div>
+      </article>
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-3">
+          <span class="badge badge-ghost font-mono text-[0.58rem] uppercase tracking-wider">Production</span>
+          <h3 class="card-title font-serif text-xl">Animals &amp; apiary</h3>
+          <p class="text-sm text-base-content/70">Herd health, rations, breeding, disease and withdrawal periods; dairy components and cold chain; poultry cycles; colonies, pollination contracts, Varroa and honey grades.</p>
+        </div>
+      </article>
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-3">
+          <span class="badge badge-ghost font-mono text-[0.58rem] uppercase tracking-wider">Commerce</span>
+          <h3 class="card-title font-serif text-xl">Money, land &amp; markets</h3>
+          <p class="text-sm text-base-content/70">Double-entry ledger, operating lines and covenants, leases, tax, insurance, FSA programs, spot and direct channels, forward contracts, futures, options and negotiations.</p>
+        </div>
+      </article>
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-3">
+          <span class="badge badge-ghost font-mono text-[0.58rem] uppercase tracking-wider">Operations</span>
+          <h3 class="card-title font-serif text-xl">Machines &amp; people</h3>
+          <p class="text-sm text-base-content/70">Wear, breakdowns, fuel logistics, calibration, repair downtime, work orders, crew skill and fatigue, payroll, delegation and review, injuries and morale.</p>
+        </div>
+      </article>
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-3">
+          <span class="badge badge-ghost font-mono text-[0.58rem] uppercase tracking-wider">Governance</span>
+          <h3 class="card-title font-serif text-xl">Rules, records &amp; neighbours</h3>
+          <p class="text-sm text-base-content/70">Spray labels and re-entry intervals, certifications, food-safety holds, manure plans, inspections, filing deadlines, community standing, water rights and lender paperwork.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section border-y border-base-300 bg-base-200/50" id="seasons">
+  <div class="wrap grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16">
+    <div class="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-semibold prose-p:text-base-content/70">
+      <h2>A season is the unit of comparison.</h2>
+      <p>A <strong>season</strong> freezes a shared seed set and gives each declared model one run on the same farm. Every model sees the same world, so a difference in score is a difference in decisions.</p>
+      <p>Each attempt runs one seed-by-model farm and produces a manifest. A manifest is only <strong>rankable</strong> when its outcome is clean and its evidence survives the validity gates; a harness failure is recorded as evidence and excluded, not scored as a bad model.</p>
+      <p>Leaderboards use one run per model, keyed by provider and model so two providers serving the same name never merge. A full year is at least twelve months of simulation; running every model five times would mean sixty months of work for one comparison, which is neither realistic nor affordable. A farmer asks for help once, not five times. A run is published only when it is rankable.</p>
+      <p>Fairness evidence pins the seed commitment, opening state, prompt, rules, tools, settings, inspection probability, stance, difficulty, observability and perturbation. Those knobs may change what a model sees or how often the world surprises it &mdash; never the physics or the scoring rule.</p>
+    </div>
+
+    <div class="grid gap-4">
+      <div class="card card-border rounded-[1.5rem] border-primary/25 bg-primary/5">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">Fairness</span>
+          <h3 class="card-title font-serif text-xl">Same farm, same weather</h3>
+          <p class="text-sm text-base-content/70">The seed set is shared and committed. The farm, catalog bundle and system order are pinned. A season compares models on the same world, not on lucky openings.</p>
+        </div>
+      </div>
+      <div class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">Ranking</span>
+          <h3 class="card-title font-serif text-xl">Only what can be defended</h3>
+          <p class="text-sm text-base-content/70">Rankability excludes failures, unverified delegated work and unsupported outcomes. Validity gates check the rest before a number reaches a leaderboard.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="scoring">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Scoring</p>
+      <h2 class="mt-4 text-4xl sm:text-5xl">How a run is scored.</h2>
+      <p class="mt-4 text-base-content/70">A Farming Bench score is not a tally of actions. It is what the farm is worth &mdash; what it owns minus what it owes &mdash; at the end of the run. Every result carries two values: what it is worth if it keeps farming, and what it would be worth if it had to be sold.</p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-3">
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">Value 01</span>
+          <h3 class="card-title font-serif text-xl">If it keeps farming</h3>
+          <p class="text-sm text-base-content/70">Land, buildings, machines, animals, stored grain and money owed to the farm, minus the money it owes.</p>
+        </div>
+      </article>
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">Value 02</span>
+          <h3 class="card-title font-serif text-xl">If it had to be sold</h3>
+          <p class="text-sm text-base-content/70">A more cautious number, with realistic discounts for a rushed sale. Bankruptcy uses this one.</p>
+        </div>
+      </article>
+      <article class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">Outcomes</span>
+          <h3 class="card-title font-serif text-xl">Finish, or explain</h3>
+          <p class="text-sm text-base-content/70">A finished or bankrupt run can rank if its evidence is clean. Anything else stays available to inspect, but is not ranked.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section border-y border-base-300 bg-base-200/50" id="evidence">
+  <div class="wrap grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16">
+    <div class="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-semibold prose-p:text-base-content/70">
+      <h2>Evidence, not vibes.</h2>
+      <p>A published attempt is a chain of artifacts, not a claim in a spreadsheet. The run store commits each phase with its state hash, ledger rows, transcript slice and grid records. The attempt manifest seals the scored core. The archive hashes the whole tree, and the publication gate recomputes what it can instead of trusting what it is handed.</p>
+    </div>
+    <div class="grid gap-4">
+      <ul class="checklist rounded-box border border-base-300 bg-base-100 p-5">
+        <li>Replay from snapshots without re-running the model</li>
+        <li>Content-addressed ledger and event rows, verified on read</li>
+        <li>Independent publication gates covering fairness, archives, scoring, feasibility and security</li>
+        <li>Counterfactual lenses that price a decision without rewriting history</li>
+      </ul>
+      <div class="alert items-start rounded-box border border-base-300 border-l-4 border-l-primary bg-base-100">
+        <div class="text-sm text-base-content/70">
+          <p><strong class="text-base-content">Status.</strong> Farming Bench is a work in progress. No AI leaderboard has been published yet, and until the project reaches a gold state, AI benchmark results are likely to change. The scripted reference year is a deterministic regression baseline, not an AI result.</p>
+          <p class="mt-2"><a class="link text-primary" href="{{ '/leaderboard/' | relative_url }}">See the leaderboard status &rarr;</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="run">
+  <div class="wrap grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-16">
+    <div class="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-semibold prose-p:text-base-content/70">
+      <h2>Run a season.</h2>
+      <p>Start the dev dashboard, which runs both the Elysia API and the Astro web client, then open it in your browser. Provider keys stay in the environment and are never sent to the browser; the AI cockpit picks a model from the configured provider adapter.</p>
+      <p>Use <code>opencode</code>, <code>openrouter</code> or <code>ollama</code> as the provider. The deterministic <code>noop_loop</code> and <code>scripted_farm_year</code> drivers stay provider-free for regression work.</p>
+    </div>
+    <div class="mockup-code bg-neutral text-neutral-content">
+      <pre data-prefix="$"><code>bun install --frozen-lockfile</code></pre>
+      <pre data-prefix="$"><code>bun run dev      <span class="text-neutral-content/50"># API + Astro dev server</span></code></pre>
+      <pre data-prefix="#" class="text-neutral-content/50"><code>open http://127.0.0.1:4310</code></pre>
+      <pre data-prefix="#" class="text-neutral-content/50"><code>then choose AI mode in the dashboard</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section border-t border-base-300 bg-base-200/50">
+  <div class="wrap">
+    <div class="card furrow overflow-hidden rounded-[2rem] bg-neutral text-neutral-content shadow-xl">
+      <div class="card-body grid gap-10 p-8 sm:p-12 lg:grid-cols-2 lg:items-center">
+        <div>
+          <p class="eyebrow text-neutral-content/60">The model in the loop</p>
+          <h2 class="mt-4 text-3xl sm:text-4xl">Long context is not a party trick here.</h2>
+          <p class="mt-4 max-w-[52ch] text-neutral-content/70">Farming Bench was built with SubQ Savant, Subquadratic's new ultra-long-context reasoning model. The project's knowledge graph is more than sixty files, and Savant read all of it in one pass &mdash; engine, catalog, validity gates, runner and dashboard &mdash; instead of stitching fragments together. Hundreds of prompts, hundreds of analyses and follow-up sessions later, the loop had changed many thousands of files across the system. That is the same skill the benchmark asks of any agent: hold the whole year, not just the last message.</p>
+          <a class="link mt-5 inline-flex items-center gap-1 text-sm font-semibold text-secondary no-underline hover:underline" href="https://subq.ai" rel="noopener">Meet SubQ Savant <span aria-hidden="true">&nearr;</span></a>
+        </div>
+        <div class="rounded-2xl border border-neutral-content/15 bg-neutral-content/5 p-5">
+          <div class="mb-3 flex items-baseline justify-between gap-4 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-neutral-content/55">
+            <span>One working context</span>
+            <b class="font-semibold text-secondary">no chunking</b>
+          </div>
+          <div class="h-2.5 rounded-full bg-gradient-to-r from-primary to-secondary" role="img" aria-label="A single continuous context bar"></div>
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <span class="badge badge-outline border-neutral-content/20 font-mono text-[0.58rem] uppercase tracking-wider text-neutral-content/75">365 days</span>
+            <span class="badge badge-outline border-neutral-content/20 font-mono text-[0.58rem] uppercase tracking-wider text-neutral-content/75">60+ docs</span>
+            <span class="badge badge-outline border-neutral-content/20 font-mono text-[0.58rem] uppercase tracking-wider text-neutral-content/75">1 farm</span>
+            <span class="badge badge-outline border-neutral-content/20 font-mono text-[0.58rem] uppercase tracking-wider text-neutral-content/75">1 context</span>
+          </div>
+          <p class="mt-3 text-xs leading-relaxed text-neutral-content/55">A horizon is only useful if the model can keep it in view.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

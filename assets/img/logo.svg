@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="Farming Bench mark">
+  <rect width="40" height="40" rx="11" fill="#211d16"/>
+  <g stroke="#f7f2e7" stroke-opacity=".16" stroke-width="1.4">
+    <path d="M6 12h28M6 18h28M6 24h28M6 30h28M6 36h28"/>
+  </g>
+  <path d="M20 32V16.5" stroke="#d8a33e" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M19.8 21.5c-5.6 0-8.2-3.3-8.2-7.2 5 0 8.2 2.3 8.2 7.2Z" fill="#7aa25c"/>
+  <path d="M20.2 24.4c5 0 7.5-3 7.5-6.6-4.5 0-7.5 2-7.5 6.6Z" fill="#a8c07a"/>
+</svg>

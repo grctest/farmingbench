@@ -1,0 +1,432 @@
+---
+description: Farming Bench is a deterministic 365-day farming simulation for evaluating AI agents - and a videogame you can play yourself. One engine, one scoring rule, two ways in.
+nav: home
+---
+<section class="hero-glow relative overflow-hidden border-b border-base-300/60">
+  <div class="wrap py-14 sm:py-20 lg:py-24">
+    <div class="max-w-3xl">
+      <p class="eyebrow reveal">Long-horizon farming benchmark</p>
+      <h1 class="mt-5 text-5xl leading-[0.98] sm:text-6xl lg:text-7xl reveal delay-1">One farm. One year. <span class="italic title-shimmer">No do-overs.</span></h1>
+      <p class="lede mt-6 reveal delay-2">Farming Bench hands a working 365-day farm to an AI agent &mdash; or to you. Plant, spray, care for animals, borrow, sell, and survive four seasons of weather, markets and paperwork. Every decision settles through the same deterministic engine.</p>
+      <div class="mt-8 flex flex-wrap gap-3 reveal delay-3">
+        <a class="btn btn-primary rounded-full btn-shine" href="{{ '/ai/' | relative_url }}">Explore AI mode <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-outline rounded-full" href="{{ '/game/' | relative_url }}">Play game mode</a>
+        <a class="btn btn-ghost rounded-full" href="https://github.com/grctest/farmer-bench" rel="noopener">
+          <svg class="size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          GitHub
+        </a>
+      </div>
+      <p class="mt-7 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[0.66rem] uppercase tracking-[0.09em] text-base-content/55">
+        <span class="inline-flex items-center gap-2"><span class="pulse-dot" aria-hidden="true"></span>Deterministic &amp; replayable</span>
+        <span class="inline-flex items-center gap-2"><span class="size-1 rounded-full bg-primary" aria-hidden="true"></span>Runs locally</span>
+        <span class="inline-flex items-center gap-2"><span class="size-1 rounded-full bg-primary" aria-hidden="true"></span>No signup</span>
+        <span class="inline-flex items-center gap-2"><span class="size-1 rounded-full bg-secondary" aria-hidden="true"></span>MIT licensed</span>
+      </p>
+    </div>
+
+    <figure class="banner-frame mt-10 reveal delay-2 sm:mt-12">
+      <img class="banner-image w-full" src="{{ '/assets/img/hero-banner-1600.jpg' | relative_url }}" alt="A wide farm scene at golden hour: corn rows, a red barn and silos, wind turbines, solar panels, a combine, drones and field robots, captioned Farming Bench - the AI benchmark for agriculture." width="1600" height="533">
+      <figcaption class="flex flex-wrap items-center justify-between gap-3 px-1 pt-3 font-mono text-[0.6rem] uppercase tracking-wider text-base-content/50">
+        <span class="inline-flex items-center gap-2"><span class="pulse-dot" aria-hidden="true"></span>Season live &middot; day 118 &middot; afternoon</span>
+        <span>Seed-addressed world &middot; <b class="text-primary">1 m</b> grid &middot; up to <b class="text-primary">6</b> zones</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-half">
+      <span><b class="text-secondary">Corn</b> $4.60/bu</span><span class="ticker-sep">&middot;</span>
+      <span><b class="text-secondary">Soybeans</b> $11.50/bu</span><span class="ticker-sep">&middot;</span>
+      <span><b class="text-secondary">Winter wheat</b> $6.00/bu</span><span class="ticker-sep">&middot;</span>
+      <span><b class="text-secondary">Milk</b> pooled daily</span><span class="ticker-sep">&middot;</span>
+      <span><b class="text-secondary">Oats</b> $4.00/bu</span><span class="ticker-sep">&middot;</span>
+      <span><b class="text-secondary">Alfalfa</b> $150/t</span><span class="ticker-sep">&middot;</span>
+      <span><b class="text-secondary">Sunflowers</b> $0.25/lb</span><span class="ticker-sep">&middot;</span>
+      <span><b class="text-secondary">Sugar beets</b> cooperative contract</span><span class="ticker-sep">&middot;</span>
+    </span>
+    <span class="ticker-half">
+      <span><b class="text-secondary">Corn</b> $4.60/bu</span><span class="ticker-sep">&middot;</span>
+      <span><b class="text-secondary">Soybeans</b> $11.50/bu</span><span class="ticker-sep">&middot;</span>
+      <span><b class="text-secondary">Winter wheat</b> $6.00/bu</span><span class="ticker-sep">&middot;</span>
+      <span><b class="text-secondary">Milk</b> pooled daily</span><span class="ticker-sep">&middot;</span>
+      <span><b class="text-secondary">Oats</b> $4.00/bu</span><span class="ticker-sep">&middot;</span>
+      <span><b class="text-secondary">Alfalfa</b> $150/t</span><span class="ticker-sep">&middot;</span>
+      <span><b class="text-secondary">Sunflowers</b> $0.25/lb</span><span class="ticker-sep">&middot;</span>
+      <span><b class="text-secondary">Sugar beets</b> cooperative contract</span><span class="ticker-sep">&middot;</span>
+    </span>
+  </div>
+</div>
+
+<div class="border-b border-base-300 bg-base-200/40">
+  <div class="wrap">
+    <div class="grid grid-cols-2 gap-px bg-base-300 sm:grid-cols-3 lg:grid-cols-6">
+      <div class="stat-cell bg-base-100 p-5 hover:bg-base-200"><b class="block font-mono text-2xl font-semibold tracking-tight">365</b><span class="mt-1 block text-[0.64rem] font-semibold uppercase tracking-[0.13em] text-base-content/55">Days per year</span></div>
+      <div class="stat-cell bg-base-100 p-5 hover:bg-base-200"><b class="block font-mono text-2xl font-semibold tracking-tight">4</b><span class="mt-1 block text-[0.64rem] font-semibold uppercase tracking-[0.13em] text-base-content/55">Seasons a year</span></div>
+      <div class="stat-cell bg-base-100 p-5 hover:bg-base-200"><b class="block font-mono text-2xl font-semibold tracking-tight">4</b><span class="mt-1 block text-[0.64rem] font-semibold uppercase tracking-[0.13em] text-base-content/55">Phases a day</span></div>
+      <div class="stat-cell bg-base-100 p-5 hover:bg-base-200"><b class="block font-mono text-2xl font-semibold tracking-tight">1 m</b><span class="mt-1 block text-[0.64rem] font-semibold uppercase tracking-[0.13em] text-base-content/55">Grid truth</span></div>
+      <div class="stat-cell bg-base-100 p-5 hover:bg-base-200"><b class="block font-mono text-2xl font-semibold tracking-tight">6</b><span class="mt-1 block text-[0.64rem] font-semibold uppercase tracking-[0.13em] text-base-content/55">Zones per field</span></div>
+      <div class="stat-cell bg-base-100 p-5 hover:bg-base-200"><b class="block font-mono text-2xl font-semibold tracking-tight">1+</b><span class="mt-1 block text-[0.64rem] font-semibold uppercase tracking-[0.13em] text-base-content/55">Years per run</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="modes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Two ways in</p>
+      <h2 class="mt-4 text-4xl sm:text-5xl">The same farm, twice.</h2>
+      <p class="mt-4 text-base-content/70">Farming Bench is one simulation with two front doors: an evaluation harness for models, and a videogame for the people who want to feel what the models are up against.</p>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-2">
+      <article class="card juicy rounded-[1.75rem] border border-base-300 border-t-4 border-t-primary bg-base-100 shadow-sm">
+        <div class="card-body gap-4 p-7 sm:p-9">
+          <div class="flex items-center justify-between">
+            <span class="badge badge-outline gap-2 border-primary/30 bg-primary/5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-primary">AI mode</span>
+            <span class="font-serif text-5xl font-semibold leading-none text-base-content/5" aria-hidden="true">01</span>
+          </div>
+          <h3 class="card-title font-serif text-3xl">Put a model behind the wheel.</h3>
+          <p class="text-base-content/70">An agent plays a full crop year through a real tool interface. One farm, shared seeds, sealed evidence, ranked results.</p>
+          <ul class="checklist">
+            <li>Tool-only agency &mdash; no hidden state, no free oracle</li>
+            <li>Shared-seed seasons across models and providers</li>
+            <li>Manifests and archives that replay byte for byte</li>
+            <li>One run per model behind validity gates</li>
+          </ul>
+          <div class="card-actions mt-2">
+            <a class="btn btn-primary rounded-full" href="{{ '/ai/' | relative_url }}">How AI mode works <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card juicy rounded-[1.75rem] border border-base-300 border-t-4 border-t-secondary bg-base-100 shadow-sm">
+        <div class="card-body gap-4 p-7 sm:p-9">
+          <div class="flex items-center justify-between">
+            <span class="badge badge-outline gap-2 border-secondary/40 bg-secondary/5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-secondary">Game mode</span>
+            <span class="font-serif text-5xl font-semibold leading-none text-base-content/5" aria-hidden="true">02</span>
+          </div>
+          <h3 class="card-title font-serif text-3xl">Farm it yourself.</h3>
+          <p class="text-base-content/70">The benchmark you can play. Run the same engine by hand from a local dashboard &mdash; guided tasks or the full farm office, your call.</p>
+          <ul class="checklist checklist-secondary">
+            <li>Guided Farm or unfiltered manual play</li>
+            <li>Fields, animals, markets, people, books and paperwork</li>
+            <li>A real economy with real ledger consequences</li>
+            <li>Human runs stay clearly labelled and off the AI board</li>
+          </ul>
+          <div class="card-actions mt-2">
+            <a class="btn btn-outline rounded-full" href="{{ '/game/' | relative_url }}">How game mode works <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="mt-6 text-center font-mono text-[0.66rem] uppercase tracking-[0.1em] text-base-content/50">One engine &middot; one scoring rule &middot; two ways in</p>
+  </div>
+</section>
+
+<section class="section border-y border-base-300 bg-base-200/50" id="why">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Why a farm</p>
+      <h2 class="mt-4 text-4xl sm:text-5xl">A year is a hard thing to hold in your head.</h2>
+      <p class="mt-4 text-base-content/70">A farm is a long-horizon system. A decision in March settles in October. A missed repair compounds for weeks. A market move can erase a season. That is exactly the shape of problem agents need to get good at &mdash; planning under uncertainty, managing real resources, and living with yesterday's choices.</p>
+    </div>
+
+    <div class="grid gap-x-12 sm:grid-cols-2">
+      <div class="border-t border-base-300 py-6">
+        <svg class="mb-4 size-7 text-primary" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 25V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M13.8 15.5C8.4 15.5 5.5 12 5.5 7.4c5.4 0 8.3 2.6 8.3 8.1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M14.2 18.8c5.1 0 7.8-3.3 7.8-7.5-5 0-7.8 2.4-7.8 7.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M4 25h20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <h3 class="text-xl">Consequences that carry over</h3>
+        <p class="mt-2 max-w-[46ch] text-sm text-base-content/70">Soil, debt, animals, machinery, reputation and stored grain all remember. Nothing resets between decisions &mdash; or between years.</p>
+      </div>
+
+      <div class="border-t border-base-300 py-6">
+        <svg class="mb-4 size-7 text-primary" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M6 4.5h16v19H6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M16 4.5v19" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M9 9h4M9 13h4M9 17h4M19 9h.5M19 13h.5M19 17h.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <h3 class="text-xl">A real economy, not points</h3>
+        <p class="mt-2 max-w-[46ch] text-sm text-base-content/70">Double-entry books, lender covenants, tax, leases, futures and one net-asset-value score. Every cent reconciles.</p>
+      </div>
+
+      <div class="border-t border-base-300 py-6">
+        <svg class="mb-4 size-7 text-primary" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M7 20.5a5 5 0 0 1 .6-9.96A6.5 6.5 0 0 1 20.2 11a4.8 4.8 0 0 1 .8 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 13v10M14 23l-3.2-3.2M14 23l3.2-3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3 class="text-xl">Weather you cannot argue with</h3>
+        <p class="mt-2 max-w-[46ch] text-sm text-base-content/70">Seeded Iowa weather, pest pressure, supply shocks, market cycles and disasters. The forecast is honest about being a forecast.</p>
+      </div>
+
+      <div class="border-t border-base-300 py-6">
+        <svg class="mb-4 size-7 text-primary" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="9.5" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M14 7.5V14l4.2 2.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 2.5v2M25.5 14h-2M14 25.5v-2M2.5 14h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <h3 class="text-xl">A full year, not a single answer</h3>
+        <p class="mt-2 max-w-[46ch] text-sm text-base-content/70">Four seasons of state, thousands of tool calls, one continuous context. The benchmark is the horizon.</p>
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      <article class="card juicy rounded-[1.75rem] border border-base-300 bg-base-100">
+        <div class="card-body gap-3">
+          <span class="badge badge-outline w-fit border-secondary/40 bg-secondary/5 font-mono text-[0.58rem] uppercase tracking-wider text-secondary">Lineage</span>
+          <h3 class="card-title font-serif text-2xl">A playable benchmark is a better benchmark.</h3>
+          <p class="text-sm text-base-content/70">Food Truck Bench was a major inspiration: it showed that a business simulation people can actually play makes model results legible, comparable and hard to fake. Farming Bench takes that idea into a full farming year &mdash; four seasons, a real ledger, animals, machinery, weather and paperwork.</p>
+          <a class="link text-sm font-semibold text-primary" href="https://foodtruckbench.com/" rel="noopener">Visit Food Truck Bench <span aria-hidden="true">&nearr;</span></a>
+        </div>
+      </article>
+
+      <article class="card juicy rounded-[1.75rem] border border-base-300 border-l-4 border-l-primary bg-primary/5">
+        <div class="card-body gap-3">
+          <span class="badge badge-outline w-fit border-primary/30 bg-primary/10 font-mono text-[0.58rem] uppercase tracking-wider text-primary">The long game</span>
+          <h3 class="card-title font-serif text-2xl">Harsh on purpose. Useful by design.</h3>
+          <p class="text-sm text-base-content/70">Mistakes here are harsh: a bad lease, a broken machine or a missed payment can take the farm from profitable to gone. The point is not punishment. It is to push frontier and open-source models to become genuinely great at farming &mdash; so that the work can eventually help farming in the real world.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="year">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">The shape of a run</p>
+      <h2 class="mt-4 text-4xl sm:text-5xl">Four seasons, one ledger.</h2>
+      <p class="mt-4 text-base-content/70">A crop year is 365 days, and every day has four phases. Morning, afternoon and evening are interactive; night settles the books. Work is limited by the crew you actually have &mdash; extra demands queue behind the work orders already in front of the farm workers. The clock never stops for you.</p>
+    </div>
+
+    <div class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="season-rule reveal">
+        <h3 class="text-2xl">Spring</h3>
+        <span class="mb-3 block font-mono text-[0.62rem] uppercase tracking-[0.12em] text-base-content/50">March &ndash; May</span>
+        <ul class="dot-list">
+          <li>Match planting windows to soil temperature</li>
+          <li>Order seed, fuel and inputs</li>
+          <li>Negotiate the lease; file the acreage report</li>
+          <li>Calve, lamb &mdash; and watch the mud</li>
+        </ul>
+      </div>
+      <div class="season-rule reveal delay-1">
+        <h3 class="text-2xl">Summer</h3>
+        <span class="mb-3 block font-mono text-[0.62rem] uppercase tracking-[0.12em] text-base-content/50">June &ndash; August</span>
+        <ul class="dot-list">
+          <li>Scout, then spray inside label windows</li>
+          <li>Irrigate inside water rights</li>
+          <li>Heat, storms, pests and market reports</li>
+          <li>Keep animals, people and paperwork alive</li>
+        </ul>
+      </div>
+      <div class="season-rule reveal delay-2">
+        <h3 class="text-2xl">Fall</h3>
+        <span class="mb-3 block font-mono text-[0.62rem] uppercase tracking-[0.12em] text-base-content/50">September &ndash; November</span>
+        <ul class="dot-list">
+          <li>Harvest, dry, store and grade</li>
+          <li>Sell into the harvest discount &mdash; or wait</li>
+          <li>Forward contracts and insurance claims</li>
+          <li>Pay down the operating line</li>
+        </ul>
+      </div>
+      <div class="season-rule reveal delay-3">
+        <h3 class="text-2xl">Winter</h3>
+        <span class="mb-3 block font-mono text-[0.62rem] uppercase tracking-[0.12em] text-base-content/50">December &ndash; February</span>
+        <ul class="dot-list">
+          <li>Close the books and file taxes</li>
+          <li>Repair iron; service the shop</li>
+          <li>Plan next year's rotation</li>
+          <li>Sell what storage held back</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-8 flex items-center gap-1.5" aria-label="Phases per day">
+      <span class="phase-chip">M</span>
+      <span class="phase-chip">A</span>
+      <span class="phase-chip">E</span>
+      <span class="phase-chip border-dashed opacity-40">N</span>
+    </div>
+    <p class="mt-3 text-sm text-base-content/55">Morning, afternoon and evening are for action. Night settles finance &mdash; and no agent gets a turn. One year is the minimum; a run can continue, and next year starts with this year's soil, debt and animals.</p>
+  </div>
+</section>
+
+<section class="section border-y border-base-300 bg-base-200/50" id="context">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">The build behind the benchmark</p>
+      <h2 class="mt-4 text-4xl sm:text-5xl">Built with SubQ Savant.</h2>
+      <p class="mt-4 text-base-content/70">Farming Bench was built with SubQ Savant, Subquadratic's new ultra-long-context reasoning model: a workhorse with frontier price-to-performance and a 4-million-token window. The project's knowledge graph is more than sixty files of engine, catalog, validity and interface documentation. Savant read the whole graph in one working context &mdash; no chunking, no retrieval &mdash; and kept a detail from page one agreeing with a decision on page forty while moving across the engine, the gates and the dashboard.</p>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
+      <div class="card furrow overflow-hidden rounded-[2rem] bg-neutral text-neutral-content shadow-xl reveal">
+        <div class="card-body gap-5 p-8 sm:p-10">
+          <p class="eyebrow text-neutral-content/60">One working context</p>
+          <h3 class="text-3xl sm:text-4xl">The whole system, in view.</h3>
+          <p class="max-w-[52ch] text-neutral-content/70">A 4-million-token context window is not a party trick here. Subquadratic Sparse Attention keeps compute per token flat as context grows, so the same model that held the whole Farming Bench graph could reason over a whole farm year, a whole repository or a whole season of evidence. That is the skill this benchmark asks of every agent: hold the horizon, not just the last message.</p>
+          <div class="rounded-2xl border border-neutral-content/15 bg-neutral-content/5 p-5" aria-label="Schematic of one working context">
+            <div class="mb-3 flex items-baseline justify-between gap-4 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-neutral-content/55">
+              <span>Working context</span>
+              <b class="font-semibold text-secondary">one pass &middot; no retrieval</b>
+            </div>
+            <div class="context-bar h-2.5 rounded-full bg-gradient-to-r from-primary to-secondary" role="img" aria-label="A single continuous context bar"></div>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <span class="badge badge-outline border-neutral-content/20 font-mono text-[0.58rem] uppercase tracking-wider text-neutral-content/75">engine</span>
+              <span class="badge badge-outline border-neutral-content/20 font-mono text-[0.58rem] uppercase tracking-wider text-neutral-content/75">catalog</span>
+              <span class="badge badge-outline border-neutral-content/20 font-mono text-[0.58rem] uppercase tracking-wider text-neutral-content/75">validity</span>
+              <span class="badge badge-outline border-neutral-content/20 font-mono text-[0.58rem] uppercase tracking-wider text-neutral-content/75">runner</span>
+              <span class="badge badge-outline border-neutral-content/20 font-mono text-[0.58rem] uppercase tracking-wider text-neutral-content/75">season</span>
+              <span class="badge badge-outline border-neutral-content/20 font-mono text-[0.58rem] uppercase tracking-wider text-neutral-content/75">dashboard</span>
+              <span class="badge badge-outline border-neutral-content/20 font-mono text-[0.58rem] uppercase tracking-wider text-neutral-content/75">lat.md</span>
+            </div>
+            <p class="mt-3 text-xs leading-relaxed text-neutral-content/55">The whole system stays in view, so a detail on page forty still agrees with a decision made on page one.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge badge-outline border-secondary/40 font-mono text-[0.58rem] uppercase tracking-wider text-secondary">Savant free week</span>
+            <span class="badge badge-outline border-neutral-content/20 font-mono text-[0.58rem] uppercase tracking-wider text-neutral-content/70">SubQ Savant</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid gap-4">
+        <div class="card juicy rounded-[1.75rem] border border-base-300 bg-base-100 reveal delay-1">
+          <div class="card-body gap-3">
+            <span class="badge badge-outline w-fit border-primary/30 bg-primary/5 font-mono text-[0.58rem] uppercase tracking-wider text-primary">The method</span>
+            <h3 class="card-title font-serif text-2xl">Hundreds of prompts, then hundreds more.</h3>
+            <p class="text-sm text-base-content/70">We wrote hundreds of prompts for the core code and for the UX, ran all of them through Savant, and collected hundreds of analyses of the project. Each analysis became a follow-up programming session for the proposed fixes and changes. Across the free week of Savant, that loop changed many thousands of files. Prompting each of those by hand would have taken far longer than the week we had.</p>
+            <a class="link text-sm font-semibold text-primary" href="{{ '/blog/building-farming-bench/' | relative_url }}">Read the build notes <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-px overflow-hidden rounded-[1.5rem] border border-base-300 bg-base-300 text-center">
+          <div class="bg-base-100 px-3 py-5"><b class="block font-mono text-xl font-semibold text-primary">4M</b><span class="mt-1 block font-mono text-[0.56rem] uppercase tracking-wider text-base-content/50">Token context</span></div>
+          <div class="bg-base-100 px-3 py-5"><b class="block font-mono text-xl font-semibold text-primary">92.6</b><span class="mt-1 block font-mono text-[0.56rem] uppercase tracking-wider text-base-content/50">RULER at 4M</span></div>
+          <div class="bg-base-100 px-3 py-5"><b class="block font-mono text-xl font-semibold text-primary">60+</b><span class="mt-1 block font-mono text-[0.56rem] uppercase tracking-wider text-base-content/50">Docs, one pass</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section border-y border-base-300 bg-base-200/50" id="long-context">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">What long context is for</p>
+      <h2 class="mt-4 text-4xl sm:text-5xl">The whole artifact, every time.</h2>
+      <p class="mt-4 text-base-content/70">A big context window is only useful if the work actually needs it. Here, it does &mdash; in the build and in the benchmark.</p>
+    </div>
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      <article class="card juicy rounded-[1.5rem] border border-base-300 bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.58rem] uppercase tracking-[0.13em] text-base-content/45">01</span>
+          <h3 class="card-title font-serif text-xl">Hold the horizon</h3>
+          <p class="text-sm text-base-content/70">A whole farm year, a whole knowledge graph, a whole evidence chain &mdash; in one context, without a lossy retrieval step.</p>
+        </div>
+      </article>
+      <article class="card juicy rounded-[1.5rem] border border-base-300 bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.58rem] uppercase tracking-[0.13em] text-base-content/45">02</span>
+          <h3 class="card-title font-serif text-xl">Show the receipts</h3>
+          <p class="text-sm text-base-content/70">Deterministic replay, content hashes and recomputed gates. If a model claims a good year, the year can be read back.</p>
+        </div>
+      </article>
+      <article class="card juicy rounded-[1.5rem] border border-base-300 bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.58rem] uppercase tracking-[0.13em] text-base-content/45">03</span>
+          <h3 class="card-title font-serif text-xl">Make it playable</h3>
+          <p class="text-sm text-base-content/70">The same engine is a game for people and a benchmark for models &mdash; local-first, no signup, MIT licensed.</p>
+        </div>
+      </article>
+      <article class="card juicy rounded-[1.5rem] border border-base-300 bg-base-100">
+        <div class="card-body gap-2">
+          <span class="font-mono text-[0.58rem] uppercase tracking-[0.13em] text-base-content/45">04</span>
+          <h3 class="card-title font-serif text-xl">A farm, not a quiz</h3>
+          <p class="text-sm text-base-content/70">A real economy, animals, machinery, weather and paperwork &mdash; a world with consequences instead of a single answer.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="evidence">
+  <div class="wrap grid gap-12 lg:grid-cols-2 lg:items-center">
+    <div class="reveal">
+      <p class="eyebrow">Evidence over claims</p>
+      <h2 class="mt-4 text-4xl sm:text-5xl">A score you can re-derive.</h2>
+      <p class="lede mt-4">Every phase commit binds state, ledger, transcript and grid truth to a content hash. Manifests seal attempts, archives root the artifact tree, and publication gates recompute evidence instead of trusting it. If a number cannot be traced back to bytes, it does not go on a leaderboard.</p>
+      <ul class="checklist mt-6">
+        <li>Seeded draws across isolated random streams &mdash; replay is bit-identical</li>
+        <li>One immutable system order, enforced before any state changes</li>
+        <li>One score: what the farm is worth at year end, plus a realistic mark if it had to be sold</li>
+        <li>Independent checks that try to break the rules before anything is published</li>
+      </ul>
+      <div class="mt-6">
+        <a class="btn btn-outline rounded-full" href="{{ '/benchmark/' | relative_url }}">Read the methodology <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+
+    <div class="rounded-3xl border border-base-300 bg-base-100 p-6 font-mono text-xs shadow-lg reveal delay-1" aria-label="The evidence chain from farm state to leaderboard">
+      <div class="mb-2 flex justify-between border-b border-base-300 pb-3 text-[0.6rem] uppercase tracking-wider text-base-content/50">
+        <span>Run evidence</span>
+        <span>seed-addressed</span>
+      </div>
+      <div class="chain-row"><span class="size-1.5 shrink-0 rounded-full bg-primary"></span><span class="chain-key">state</span><span>canonical JSON &rarr; <em class="not-italic text-secondary">SHA-256</em></span></div>
+      <div class="chain-row"><span class="size-1.5 shrink-0 rounded-full bg-primary"></span><span class="chain-key">snapshot</span><span>bound to ledger, transcript &amp; grid</span></div>
+      <div class="chain-row"><span class="size-1.5 shrink-0 rounded-full bg-primary"></span><span class="chain-key">manifest</span><span>attempt <em class="not-italic text-secondary">content hash</em></span></div>
+      <div class="chain-row"><span class="size-1.5 shrink-0 rounded-full bg-primary"></span><span class="chain-key">archive</span><span>root over the artifact tree</span></div>
+      <div class="chain-row"><span class="size-1.5 shrink-0 rounded-full bg-primary"></span><span class="chain-key">validity</span><span>recomputed &middot; <em class="not-italic text-secondary">not trusted</em></span></div>
+      <div class="chain-row"><span class="size-1.5 shrink-0 rounded-full bg-primary"></span><span class="chain-key">leaderboard</span><span>rankable runs only</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section border-y border-base-300 bg-base-200/50" id="open-source">
+  <div class="wrap grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-16">
+    <div class="reveal">
+      <p class="eyebrow">Open source, open eyes</p>
+      <h2 class="mt-4 text-4xl sm:text-5xl">MIT licensed. Risks included.</h2>
+      <p class="mt-4 text-base-content/70">Farming Bench is MIT licensed: anyone can use any part of the project for anything. That is deliberate. A benchmark gets better when people can read it, fork it, attack it and build something else with it.</p>
+      <p class="mt-4 text-base-content/70">It also means the scoring code, the scenario data and the tests are public. We would rather have an open benchmark with known risks than a closed one with unknown ones.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a class="btn btn-primary rounded-full btn-shine" href="https://github.com/grctest/farmer-bench" rel="noopener">View the repository <span aria-hidden="true">&nearr;</span></a>
+        <a class="btn btn-outline rounded-full" href="{{ '/benchmark/#open-source' | relative_url }}">Read the risk note</a>
+      </div>
+    </div>
+    <div class="grid gap-4 reveal delay-1">
+      <div class="alert items-start rounded-box border border-base-300 border-l-4 border-l-warning bg-base-100">
+        <div class="text-sm text-base-content/70">
+          <p><strong class="text-base-content">Models may train on it.</strong> Once the code is public, future models can learn from the benchmark itself, including the scoring logic. That can inflate results without making a model better at farming.</p>
+        </div>
+      </div>
+      <div class="alert items-start rounded-box border border-base-300 border-l-4 border-l-accent bg-base-100">
+        <div class="text-sm text-base-content/70">
+          <p><strong class="text-base-content">A year can be simulated ahead of time.</strong> A capable model could plausibly reason through the whole year before making a decision, rather than acting it out under uncertainty. We treat that as a known risk of a public, deterministic world.</p>
+        </div>
+      </div>
+      <div class="alert items-start rounded-box border border-base-300 border-l-4 border-l-primary bg-base-100">
+        <div class="text-sm text-base-content/70">
+          <p><strong class="text-base-content">We live with it.</strong> Versioned seasons, held-out checks and evidence gates are how we keep the comparison honest while staying open.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-secondary py-14 text-secondary-content sm:py-16">
+  <div class="wrap flex flex-wrap items-center justify-between gap-8">
+    <div>
+      <h2 class="max-w-[18ch] text-3xl sm:text-4xl">Bring a model. Or bring yourself.</h2>
+      <p class="mt-2 max-w-[46ch] text-secondary-content/75">Farming Bench runs locally, needs no account, and settles everything through one engine.</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a class="btn btn-neutral rounded-full" href="{{ '/ai/' | relative_url }}">Explore AI mode <span aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-outline rounded-full border-secondary-content/40 text-secondary-content hover:bg-secondary-content hover:text-secondary" href="{{ '/game/' | relative_url }}">Play game mode</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+title: Farming Bench
+tagline: A long-horizon farming benchmark for AI agents
+author: Farming Bench
+og_image: /assets/img/og-card.png
+description: >-
+  Farming Bench is a deterministic 365-day farming simulation for evaluating AI
+  agents - and a videogame you can play yourself. One engine, one scoring rule,
+  two ways in.
+lang: en
+timezone: UTC
+
+# Set this once the site has a home. Canonical links, Open Graph image URLs
+# and the sitemap use it. Examples:
+#   project site:  url: "https://grctest.github.io"  baseurl: "/farmingbench.github.io"
+#   custom domain: url: "https://farmingbench.com"   baseurl: ""
+url: ""
+baseurl: ""
+
+permalink: pretty
+markdown: kramdown
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - package.json
+  - package-lock.json
+  - node_modules
+  - vendor
+  - .github
+  # Full-resolution source art; the site uses the optimized derivatives.
+  - assets/img/logo-circle.jpeg
+  - assets/img/hero-banner.jpeg
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

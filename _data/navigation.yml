@@ -1,0 +1,21 @@
+- label: AI mode
+  url: /ai/
+  key: ai
+- label: Game mode
+  url: /game/
+  key: game
+- label: Benchmark
+  url: /benchmark/
+  key: benchmark
+- label: Catalog
+  url: /catalog/
+  key: catalog
+- label: Leaderboard
+  url: /leaderboard/
+  key: leaderboard
+- label: Blog
+  url: /blog/
+  key: blog
+- label: FAQ
+  url: /faq/
+  key: faq
