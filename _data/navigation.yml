@@ -7,6 +7,9 @@
 - label: Benchmark
   url: /benchmark/
   key: benchmark
+- label: Tools
+  url: /tools/
+  key: tools
 - label: Catalog
   url: /catalog/
   key: catalog

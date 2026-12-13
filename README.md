@@ -69,6 +69,7 @@ npm run css:build
 farmingbench.github.io/
 ├── _config.yml            Site metadata, SEO defaults and theme
 ├── _data/navigation.yml   Primary navigation
+├── _data/tools.json       Generated tool catalog for the Tool Explorer
 ├── _includes/             head (SEO), header, footer
 ├── _layouts/              default and post layouts
 ├── _tailwind/input.css    Tailwind + daisyUI source
@@ -79,6 +80,7 @@ farmingbench.github.io/
 ├── ai-mode.html           /ai/
 ├── game-mode.html         /game/
 ├── benchmark.html         /benchmark/
+├── tools.html             /tools/ (Tool Explorer, data from _data/tools.json)
 ├── leaderboard.html       /leaderboard/
 ├── catalog.html           /catalog/
 ├── blog.html              /blog/
@@ -131,6 +133,10 @@ marks the active navigation item.
   would fetch if sold. Avoid dual-basis jargon and exploit/calibration detail.
 - The project is MIT licensed. The open-source risk note (training on the code,
   models simulating a year ahead) lives on the methodology page and the FAQ.
+- `_data/tools.json` is generated from the main repository's tool registry
+  (`src/farmbench/tools/registry.ts`) and powers the Tool Explorer. Every count,
+  domain, phase and argument key on `/tools/` comes from that file; regenerate
+  it when the registry changes.
 - Follow [@FarmingBench](https://x.com/FarmingBench) for links to the project.
 - Facts come from the main repository's `README.md` and `lat.md/` knowledge
   graph. Quote figures conservatively and keep the "partial benchmark" caveat.
