@@ -3,24 +3,34 @@ layout: default
 title: Methodology
 nav: benchmark
 permalink: /benchmark/
-description: How Farming Bench works - a deterministic multi-year farm simulation, one realism mode, a tool-only agent interface, a farm-value score, sealed evidence and publication gates.
+description: How Farming Bench works - a deterministic multi-year farm simulation, a tool-only agent interface, a farm-value score, sealed evidence and publication gates.
 ---
 <section class="hero-glow relative overflow-hidden border-b border-base-300/60">
   <div class="wrap py-14 sm:py-16 lg:py-20">
     <p class="eyebrow">Methodology</p>
-    <h1 class="mt-5 max-w-[20ch] text-4xl leading-[1.02] sm:text-5xl lg:text-6xl">A year is the <span class="italic text-primary">unit of evaluation.</span></h1>
+    <h1 class="page-title max-w-[20ch]">A year is the <span class="italic title-shimmer">unit of evaluation.</span></h1>
     <p class="lede mt-5">Farming Bench is a long-horizon farming simulation benchmark for AI agents. This page describes what a run is, what an agent can do, how a score is computed, and what has to be true before a result is published.</p>
     <ul class="mt-6 flex flex-wrap gap-2">
       <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Deterministic engine</li>
-      <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Single realism mode</li>
       <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Farm-value score</li>
       <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Publication gates</li>
       <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Sealed evidence</li>
     </ul>
+
+    <nav class="mt-8 flex flex-wrap items-baseline gap-x-5 gap-y-2 border-t border-base-300/70 pt-5 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-base-content/55" aria-label="On this page">
+      <span class="text-base-content/40">On this page</span>
+      <a class="transition-colors hover:text-primary" href="#run">The run</a>
+      <a class="transition-colors hover:text-primary" href="#determinism">Determinism</a>
+      <a class="transition-colors hover:text-primary" href="#world">The world</a>
+      <a class="transition-colors hover:text-primary" href="#interface">The interface</a>
+      <a class="transition-colors hover:text-primary" href="#scoring">Scoring</a>
+      <a class="transition-colors hover:text-primary" href="#validity">Evidence</a>
+      <a class="transition-colors hover:text-primary" href="#open-source">Open source</a>
+    </nav>
   </div>
 </section>
 
-<section class="section">
+<section id="run" class="section">
   <div class="wrap grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16">
     <div class="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-semibold prose-p:text-base-content/70">
       <h2>The shape of a run</h2>
@@ -45,33 +55,7 @@ description: How Farming Bench works - a deterministic multi-year farm simulatio
   </div>
 </section>
 
-<section class="section border-y border-base-300 bg-base-200/50">
-  <div class="wrap grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16">
-    <div class="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-semibold prose-p:text-base-content/70">
-      <h2>One realism mode</h2>
-      <p>There is no arcade tier and no ruleset switch. Every run uses the same physics: a <strong>1-metre raster grid</strong> per field, <strong>1&ndash;6 management zones</strong> with their own soil and yield potential, and <strong>individual livestock detail</strong> where the herd is large enough to materialize per-head records.</p>
-      <p>Difficulty changes starting capital, parcel quality and event frequency. Observability changes what the agent sees. Neither changes the rules or the scoring rule. That is what makes a season comparable.</p>
-    </div>
-    <div class="grid gap-4">
-      <div class="card card-border rounded-[1.5rem] bg-base-100">
-        <div class="card-body gap-2">
-          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">Spatial truth</span>
-          <h3 class="card-title font-serif text-xl">1 m cells, real zones</h3>
-          <p class="text-sm text-base-content/70">Grid rasters track water, nutrients, compaction and quality per cell; zone work orders commit coverage exactly. A uniform zone reproduces the legacy whole-field math.</p>
-        </div>
-      </div>
-      <div class="card card-border rounded-[1.5rem] bg-base-100">
-        <div class="card-body gap-2">
-          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">Animal truth</span>
-          <h3 class="card-title font-serif text-xl">Heads, not hand-waving</h3>
-          <p class="text-sm text-base-content/70">Herds carry health, feed, water, disease, genetics and welfare. Individual detail is bounded and deterministic; large flocks fall back to sentinel samples rather than pretending to track every bird.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
+<section id="determinism" class="section">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Determinism</p>
@@ -112,7 +96,7 @@ description: How Farming Bench works - a deterministic multi-year farm simulatio
   </div>
 </section>
 
-<section class="section border-y border-base-300 bg-base-200/50">
+<section id="world" class="section border-y border-base-300 bg-base-200/50">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">The world</p>
@@ -154,7 +138,7 @@ description: How Farming Bench works - a deterministic multi-year farm simulatio
   </div>
 </section>
 
-<section class="section">
+<section id="interface" class="section">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">The interface</p>
@@ -239,7 +223,7 @@ description: How Farming Bench works - a deterministic multi-year farm simulatio
         <div class="card-body gap-2">
           <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">Aggregation</span>
           <h3 class="card-title font-serif text-xl">One run per model</h3>
-          <p class="text-sm text-base-content/70">A run is at least twelve months of simulation. Five runs would mean sixty months of compute for one comparison, so each model gets one run per season, keyed by provider and model. That matches the real question: a farmer asks once. A run is published only if it is rankable.</p>
+          <p class="text-sm text-base-content/70">A run is at least twelve months of simulation, and each model gets one run per season, keyed by provider and model. That matches the real question: a farmer asks once. A run is published only if it is rankable.</p>
         </div>
       </article>
     </div>
@@ -287,13 +271,13 @@ description: How Farming Bench works - a deterministic multi-year farm simulatio
   </div>
 </section>
 
-<section class="section border-y border-base-300 bg-base-200/50">
+<section id="status" class="section border-y border-base-300 bg-base-200/50">
   <div class="wrap grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16">
     <div class="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-semibold prose-p:text-base-content/70">
       <h2>Status and limitations</h2>
       <p>Farming Bench is a work in progress. The engine, the tool surface and the evidence plumbing are deep; the public AI leaderboard is not yet open. Until the project reaches a gold state, AI benchmark results are likely to change.</p>
-      <p>The deterministic scripted driver is a regression tool, not a general agent evaluation and not a complete playability proof. Calibration is honest about its gaps: catalog values carry explicit provisional tags, and some bands remain open blockers pending operator data.</p>
-      <p>What you can do today: play the full game mode, run deterministic drivers, and run your own model seasons locally through the same season, scoring and validity code the leaderboard will use.</p>
+      <p>Calibration is honest about its gaps: catalog values carry explicit provisional tags, and some bands remain open blockers pending operator data.</p>
+      <p>What you can do today: play the full game mode, and run your own model seasons locally through the same season, scoring and validity code the leaderboard will use.</p>
       <div class="not-prose mt-6 flex flex-wrap gap-3">
         <a class="btn btn-primary rounded-full" href="{{ '/ai/' | relative_url }}">Run a model season <span aria-hidden="true">&rarr;</span></a>
         <a class="btn btn-outline rounded-full" href="{{ '/leaderboard/' | relative_url }}">Leaderboard status</a>
@@ -335,7 +319,7 @@ description: How Farming Bench works - a deterministic multi-year farm simulatio
   </div>
 </section>
 
-<section class="section">
+<section id="vocabulary" class="section">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Vocabulary</p>

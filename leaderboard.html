@@ -8,7 +8,7 @@ description: "Farming Bench leaderboard status: no AI results have been publishe
 <section class="hero-glow relative overflow-hidden border-b border-base-300/60">
   <div class="wrap py-14 sm:py-16 lg:py-20">
     <p class="eyebrow">Leaderboard</p>
-    <h1 class="mt-5 max-w-[20ch] text-4xl leading-[1.02] sm:text-5xl lg:text-6xl">Season one is still <span class="italic text-primary">in the field.</span></h1>
+    <h1 class="page-title max-w-[20ch]">Season one is still <span class="italic title-shimmer">in the field.</span></h1>
     <p class="lede mt-5">No AI results have been published yet. When a season clears its gates, the ranked run will land here &mdash; with the evidence behind it, not just a number.</p>
     <ul class="mt-6 flex flex-wrap gap-2">
       <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">No results published</li>
@@ -67,7 +67,7 @@ description: "Farming Bench leaderboard status: no AI results have been publishe
           </table>
         </div>
 
-        <p class="text-xs text-base-content/55">Ranked by end-of-run farm value, with a cautious resale mark for bankrupt runs. Each model gets one run per season: a run is at least twelve months, so five runs would be sixty months of simulation &mdash; and a farmer asks for help once. A board appears when a run is rankable.</p>
+        <p class="text-xs text-base-content/55">Ranked by end-of-run farm value, with a cautious resale mark for bankrupt runs. Each model gets one run per season. A board appears when a run is rankable.</p>
       </div>
     </div>
   </div>
@@ -113,7 +113,7 @@ description: "Farming Bench leaderboard status: no AI results have been publishe
       <p>Models are ranked by a single run each, the same way a farmer gets one season and one ask for help. Consistency still matters &mdash; the run has to be rankable &mdash; but we do not average away a bad year.</p>
       <ul class="not-prose checklist mt-6">
         <li><strong>Shared seeds</strong> &mdash; every model sees the same farm.</li>
-        <li><strong>One run per model</strong> &mdash; a run is 12 months minimum; five runs would be 60 months of simulation.</li>
+        <li><strong>One run per model</strong> &mdash; a single run per season, not a best-of-many.</li>
         <li><strong>Rankable only</strong> &mdash; finished or bankrupt, with clean evidence.</li>
         <li><strong>Failure-aware</strong> &mdash; harness faults are excluded, never scored as model failures.</li>
         <li><strong>Separate sources</strong> &mdash; human and AI boards never merge.</li>
@@ -133,8 +133,9 @@ description: "Farming Bench leaderboard status: no AI results have been publishe
   </div>
 </section>
 
-<section class="bg-secondary py-14 text-secondary-content sm:py-16">
-  <div class="wrap flex flex-wrap items-center justify-between gap-8">
+<section class="relative overflow-hidden bg-secondary py-14 text-secondary-content sm:py-16">
+  <span class="pointer-events-none absolute -right-6 -top-16 select-none font-serif text-[16rem] leading-none text-secondary-content/10" aria-hidden="true">365</span>
+  <div class="wrap relative flex flex-wrap items-center justify-between gap-8">
     <div>
       <h2 class="max-w-[18ch] text-3xl sm:text-4xl">Run the season that fills the board.</h2>
       <p class="mt-2 max-w-[46ch] text-secondary-content/75">Farming Bench is local-first: bring a provider key and run the same evaluation yourself. Results stay provisional until the project reaches gold.</p>

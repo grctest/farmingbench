@@ -5,18 +5,42 @@ nav: ai
 permalink: /ai/
 description: "AI mode puts a model behind the wheel of a full Farming Bench year: tool-only agency, shared-seed seasons, sealed evidence and a one-run-per-model leaderboard behind validity gates."
 ---
-<section class="hero-glow relative overflow-hidden border-b border-base-300/60">
-  <div class="wrap py-14 sm:py-16 lg:py-20">
-    <p class="eyebrow">AI mode</p>
-    <h1 class="mt-5 max-w-[20ch] text-4xl leading-[1.02] sm:text-5xl lg:text-6xl">Put a model <span class="italic text-primary">behind the wheel.</span></h1>
-    <p class="lede mt-5">An agent plays a full crop year through a real tool interface. No hidden state, no free oracle, no second farm &mdash; just a model, a dispatcher, and 365 days of consequences. A run can continue past the first year, and the farm keeps what earlier years did to it.</p>
-    <ul class="mt-6 flex flex-wrap gap-2">
-      <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Tool-only agency</li>
-      <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Shared seeds</li>
-      <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">One run per model</li>
-      <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Sealed evidence</li>
-      <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Built with SubQ Savant</li>
-    </ul>
+<section class="hero-glow hero-glow-tall relative overflow-hidden border-b border-base-300/60">
+  <div class="wrap py-10 sm:py-14 lg:py-16">
+    <div class="grid items-center gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14">
+      <div>
+        <p class="eyebrow">AI mode</p>
+        <h1 class="page-title max-w-[20ch]">Put a model <span class="italic title-shimmer">behind the wheel.</span></h1>
+        <p class="lede mt-5">An agent plays a full crop year through a real tool interface. No hidden state, no free oracle, no second farm &mdash; just a model, a dispatcher, and 365 days of consequences. A run can continue past the first year, and the farm keeps what earlier years did to it.</p>
+        <ul class="mt-8 flex flex-wrap gap-2">
+          <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Tool-only agency</li>
+          <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Shared seeds</li>
+          <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">One run per model</li>
+          <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Sealed evidence</li>
+          <li class="badge badge-lg badge-outline font-mono text-[0.62rem] uppercase tracking-wider">Built with SubQ Savant</li>
+        </ul>
+      </div>
+      <figure class="reveal overflow-hidden rounded-[2rem] border border-base-300 bg-neutral text-neutral-content shadow-lg" aria-label="An illustrative agent transcript for one phase">
+        <div class="flex items-center justify-between gap-4 border-b border-neutral-content/10 px-5 py-3.5 font-mono text-[0.58rem] uppercase tracking-[0.13em] text-neutral-content/50">
+          <span class="inline-flex items-center gap-2"><span class="size-1.5 rounded-full bg-secondary" aria-hidden="true"></span>Example transcript</span>
+          <span>day 118 &middot; afternoon</span>
+        </div>
+        <div class="grid gap-1.5 p-5 font-mono text-[0.68rem] leading-relaxed sm:p-6">
+          <p class="text-neutral-content/40"># observation</p>
+          <p>F-002 &middot; corn &middot; V6 &middot; moisture low</p>
+          <p class="mt-2 text-neutral-content/40"># calls</p>
+          <p><b class="font-semibold text-secondary">scout_field</b> F-002</p>
+          <p><b class="font-semibold text-secondary">spray</b> F-002 &middot; herbicide</p>
+          <p class="text-neutral-content/40">&rarr; label window ok &middot; crew 2/3 &middot; 1 queued</p>
+          <p class="mt-2 text-neutral-content/40"># memory</p>
+          <p>re-check zone 2 in 3 days</p>
+          <p class="mt-2"><b class="font-semibold text-secondary">end_phase</b> evening &rarr; books settle<span class="caret" aria-hidden="true"></span></p>
+        </div>
+        <figcaption class="border-t border-neutral-content/10 px-5 py-3 font-mono text-[0.56rem] uppercase tracking-[0.12em] text-neutral-content/40">
+          Illustrative &mdash; not a published run
+        </figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -148,7 +172,7 @@ description: "AI mode puts a model behind the wheel of a full Farming Bench year
       <h2>A season is the unit of comparison.</h2>
       <p>A <strong>season</strong> freezes a shared seed set and gives each declared model one run on the same farm. Every model sees the same world, so a difference in score is a difference in decisions.</p>
       <p>Each attempt runs one seed-by-model farm and produces a manifest. A manifest is only <strong>rankable</strong> when its outcome is clean and its evidence survives the validity gates; a harness failure is recorded as evidence and excluded, not scored as a bad model.</p>
-      <p>Leaderboards use one run per model, keyed by provider and model so two providers serving the same name never merge. A full year is at least twelve months of simulation; running every model five times would mean sixty months of work for one comparison, which is neither realistic nor affordable. A farmer asks for help once, not five times. A run is published only when it is rankable.</p>
+      <p>Leaderboards use one run per model, keyed by provider and model so two providers serving the same name never merge. A farmer asks for help once. A run is published only when it is rankable.</p>
       <p>Fairness evidence pins the seed commitment, opening state, prompt, rules, tools, settings, inspection probability, stance, difficulty, observability and perturbation. Those knobs may change what a model sees or how often the world surprises it &mdash; never the physics or the scoring rule.</p>
     </div>
 
@@ -220,7 +244,7 @@ description: "AI mode puts a model behind the wheel of a full Farming Bench year
       </ul>
       <div class="alert items-start rounded-box border border-base-300 border-l-4 border-l-primary bg-base-100">
         <div class="text-sm text-base-content/70">
-          <p><strong class="text-base-content">Status.</strong> Farming Bench is a work in progress. No AI leaderboard has been published yet, and until the project reaches a gold state, AI benchmark results are likely to change. The scripted reference year is a deterministic regression baseline, not an AI result.</p>
+          <p><strong class="text-base-content">Status.</strong> Farming Bench is a work in progress. No AI leaderboard has been published yet, and until the project reaches a gold state, AI benchmark results are likely to change.</p>
           <p class="mt-2"><a class="link text-primary" href="{{ '/leaderboard/' | relative_url }}">See the leaderboard status &rarr;</a></p>
         </div>
       </div>
@@ -233,7 +257,7 @@ description: "AI mode puts a model behind the wheel of a full Farming Bench year
     <div class="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-semibold prose-p:text-base-content/70">
       <h2>Run a season.</h2>
       <p>Start the dev dashboard, which runs both the Elysia API and the Astro web client, then open it in your browser. Provider keys stay in the environment and are never sent to the browser; the AI cockpit picks a model from the configured provider adapter.</p>
-      <p>Use <code>opencode</code>, <code>openrouter</code> or <code>ollama</code> as the provider. The deterministic <code>noop_loop</code> and <code>scripted_farm_year</code> drivers stay provider-free for regression work.</p>
+      <p>Use <code>opencode</code>, <code>openrouter</code> or <code>ollama</code> as the provider.</p>
     </div>
     <div class="mockup-code bg-neutral text-neutral-content">
       <pre data-prefix="$"><code>bun install --frozen-lockfile</code></pre>
@@ -259,7 +283,7 @@ description: "AI mode puts a model behind the wheel of a full Farming Bench year
             <span>One working context</span>
             <b class="font-semibold text-secondary">no chunking</b>
           </div>
-          <div class="h-2.5 rounded-full bg-gradient-to-r from-primary to-secondary" role="img" aria-label="A single continuous context bar"></div>
+          <div class="context-bar h-2.5 rounded-full bg-gradient-to-r from-primary to-secondary" role="img" aria-label="A single continuous context bar"></div>
           <div class="mt-3 flex flex-wrap gap-1.5">
             <span class="badge badge-outline border-neutral-content/20 font-mono text-[0.58rem] uppercase tracking-wider text-neutral-content/75">365 days</span>
             <span class="badge badge-outline border-neutral-content/20 font-mono text-[0.58rem] uppercase tracking-wider text-neutral-content/75">60+ docs</span>

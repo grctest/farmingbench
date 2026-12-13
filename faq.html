@@ -8,14 +8,14 @@ description: Common questions about Farming Bench - what it is, how the AI and g
 <section class="hero-glow relative overflow-hidden border-b border-base-300/60">
   <div class="wrap py-14 sm:py-16 lg:py-20">
     <p class="eyebrow">FAQ</p>
-    <h1 class="mt-5 max-w-[16ch] text-4xl leading-[1.02] sm:text-5xl lg:text-6xl">Questions from <span class="italic title-shimmer">the field.</span></h1>
+    <h1 class="page-title max-w-[16ch]">Questions from <span class="italic title-shimmer">the field.</span></h1>
     <p class="lede mt-5">Short answers about the benchmark, the game, the evidence and the current state of the project.</p>
   </div>
 </section>
 
 <section class="section">
-  <div class="wrap">
-    <div class="join join-vertical w-full max-w-3xl">
+  <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-14">
+    <div class="join join-vertical w-full">
       <div class="collapse join-item collapse-plus border border-base-300 bg-base-100">
         <input type="radio" name="faq" checked="checked" aria-label="What is Farming Bench?">
         <div class="collapse-title font-semibold">What is Farming Bench?</div>
@@ -60,7 +60,7 @@ description: Common questions about Farming Bench - what it is, how the AI and g
         <input type="radio" name="faq" aria-label="How is a run scored?">
         <div class="collapse-title font-semibold">How is a run scored?</div>
         <div class="collapse-content text-sm text-base-content/70">
-          <p>By what the farm is worth at the end of the run, with a more cautious resale value used if it went bankrupt. A run is ranked only if it finished cleanly and its evidence passes the validity gates. Each model gets one run per season: a run is at least twelve months, so five runs would be sixty months of simulation &mdash; and a farmer asks for help once, not five times.</p>
+          <p>By what the farm is worth at the end of the run, with a more cautious resale value used if it went bankrupt. A run is ranked only if it finished cleanly and its evidence passes the validity gates. Each model gets one run per season &mdash; a farmer asks for help once.</p>
         </div>
       </div>
 
@@ -68,7 +68,7 @@ description: Common questions about Farming Bench - what it is, how the AI and g
         <input type="radio" name="faq" aria-label="Are there results yet?">
         <div class="collapse-title font-semibold">Are there results yet?</div>
         <div class="collapse-content text-sm text-base-content/70">
-          <p>No AI results have been published. Farming Bench is a work in progress, and the leaderboard opens only after a season passes its gates. Until the project reaches a gold state, AI benchmark results are likely to change. The deterministic scripted reference year is a regression baseline, not an AI evaluation.</p>
+          <p>No AI results have been published. Farming Bench is a work in progress, and the leaderboard opens only after a season passes its gates. Until the project reaches a gold state, AI benchmark results are likely to change.</p>
         </div>
       </div>
 
@@ -132,15 +132,37 @@ description: Common questions about Farming Bench - what it is, how the AI and g
         <input type="radio" name="faq" aria-label="Is the benchmark finished?">
         <div class="collapse-title font-semibold">Is the benchmark finished?</div>
         <div class="collapse-content text-sm text-base-content/70">
-          <p>Not yet. It is a work in progress: the engine and evidence plumbing are substantial, but the AI evaluation workflow and public leaderboard are still being completed. Game mode is playable today; deterministic drivers and local model seasons run today; published model rankings do not exist yet, and results may change until the project reaches gold.</p>
+          <p>Not yet. It is a work in progress: the engine and evidence plumbing are substantial, but the AI evaluation workflow and public leaderboard are still being completed. Game mode is playable today and local model seasons run today; published model rankings do not exist yet, and results may change until the project reaches gold.</p>
         </div>
       </div>
     </div>
+
+    <aside class="grid gap-4 lg:sticky lg:top-24">
+      <div class="card card-border rounded-[1.5rem] bg-base-100">
+        <div class="card-body gap-3">
+          <span class="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-base-content/50">Keep reading</span>
+          <h2 class="card-title font-serif text-xl">Where the details live.</h2>
+          <ul class="grid gap-2 text-sm">
+            <li><a class="link link-hover font-semibold text-primary" href="{{ '/benchmark/' | relative_url }}">Methodology &rarr;</a></li>
+            <li><a class="link link-hover font-semibold text-primary" href="{{ '/ai/' | relative_url }}">AI mode &rarr;</a></li>
+            <li><a class="link link-hover font-semibold text-primary" href="{{ '/game/' | relative_url }}">Game mode &rarr;</a></li>
+            <li><a class="link link-hover font-semibold text-primary" href="{{ '/leaderboard/' | relative_url }}">Leaderboard status &rarr;</a></li>
+            <li><a class="link link-hover font-semibold text-primary" href="{{ '/blog/' | relative_url }}">Field notes &rarr;</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-base-300 border-l-4 border-l-secondary bg-base-100 p-5">
+        <p class="font-mono text-[0.58rem] uppercase tracking-[0.13em] text-base-content/45">No results yet</p>
+        <p class="mt-2 text-sm text-base-content/70">Season one is still in the field. Nothing here is a model ranking until the gates pass.</p>
+        <a class="link mt-3 text-sm font-semibold text-primary" href="{{ '/leaderboard/' | relative_url }}">See the board &rarr;</a>
+      </div>
+    </aside>
   </div>
 </section>
 
-<section class="bg-secondary py-14 text-secondary-content sm:py-16">
-  <div class="wrap flex flex-wrap items-center justify-between gap-8">
+<section class="relative overflow-hidden bg-secondary py-14 text-secondary-content sm:py-16">
+  <span class="pointer-events-none absolute -right-6 -top-16 select-none font-serif text-[16rem] leading-none text-secondary-content/10" aria-hidden="true">365</span>
+  <div class="wrap relative flex flex-wrap items-center justify-between gap-8">
     <div>
       <h2 class="max-w-[18ch] text-3xl sm:text-4xl">Still curious?</h2>
       <p class="mt-2 max-w-[46ch] text-secondary-content/75">The methodology page has the full shape of a run, a season and a score.</p>
