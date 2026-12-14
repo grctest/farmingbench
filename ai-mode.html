@@ -90,7 +90,8 @@ description: "AI mode puts a model behind the wheel of a full Farming Bench year
         <span class="pt-0.5 font-mono text-sm font-semibold text-accent">02</span>
         <div class="list-col-grow">
           <h3 class="font-serif text-xl font-semibold">Decide and call</h3>
-          <p class="mt-1 text-sm text-base-content/70">Actions go through the tool registry. Morning, afternoon and evening are interactive phases; night is settled by the engine and allows no turns. Work is limited by the farm workers available &mdash; excess demands stay unaddressed until the earlier work orders are finished. Batches commit transactionally or roll back whole.</p>
+          <p class="mt-1 text-sm text-base-content/70">Actions go through the tool registry. Morning, afternoon and evening are interactive phases; night is settled by the engine and allows no turns. Work is limited by the farm workers available &mdash; excess demands stay unaddressed until the earlier work orders are finished. A round has no fixed tool-call cap: the farm's crew, machines, cash and storage are the real governors, and batches commit transactionally or roll back whole.</p>
+          <p class="mt-1 text-sm text-base-content/70">A simulated day is one agent session. Morning through night and reflection share one conversation, with up to ten rounds per phase; the next day starts fresh, and the farm state plus the agent's memory carry the plan forward.</p>
         </div>
       </li>
       <li class="list-row items-start gap-4">
@@ -275,7 +276,7 @@ description: "AI mode puts a model behind the wheel of a full Farming Bench year
         <div>
           <p class="eyebrow text-neutral-content/60">The model in the loop</p>
           <h2 class="mt-4 text-3xl sm:text-4xl">Long context is not a party trick here.</h2>
-          <p class="mt-4 max-w-[52ch] text-neutral-content/70">Farming Bench was built with SubQ Savant, Subquadratic's new ultra-long-context reasoning model. The project's knowledge graph is more than sixty files, and Savant read all of it in one pass &mdash; engine, catalog, validity gates, runner and dashboard &mdash; instead of stitching fragments together. Hundreds of prompts, hundreds of analyses and follow-up sessions later, the loop had changed many thousands of files across the system. That is the same skill the benchmark asks of any agent: hold the whole year, not just the last message.</p>
+          <p class="mt-4 max-w-[52ch] text-neutral-content/70">Farming Bench was built with SubQ Savant, Subquadratic's new ultra-long-context reasoning model. The project's knowledge graph is more than sixty files, and Savant read all of it in one pass &mdash; engine, catalog, validity gates, runner and dashboard &mdash; instead of stitching fragments together. Hundreds of prompts, hundreds of analyses and follow-up sessions later, the loop had changed many thousands of files across the system. That is the same long-horizon discipline the benchmark asks of any agent: keep the whole year's consequences in view, not just the last message.</p>
           <a class="link mt-5 inline-flex items-center gap-1 text-sm font-semibold text-secondary no-underline hover:underline" href="https://subq.ai" rel="noopener">Meet SubQ Savant <span aria-hidden="true">&nearr;</span></a>
         </div>
         <div class="rounded-2xl border border-neutral-content/15 bg-neutral-content/5 p-5">

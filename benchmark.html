@@ -36,6 +36,7 @@ description: How Farming Bench works - a deterministic multi-year farm simulatio
       <h2>The shape of a run</h2>
       <p>A crop year is 365 days. Each day has four phases &mdash; morning, afternoon and evening are interactive, and night settles the books. The clock is absolute across year boundaries, and horizons are expressed in days rather than dates.</p>
       <p>Actions are limited by the farm workers available. Each phase offers work, and excess demands stay unaddressed until the work orders already in front of the crew are finished. The limit is a consequence of the farm, not a fixed allowance, so it is deliberately not published here.</p>
+      <p>A simulated day is one agent session. The conversation runs from morning through night and reflection, allowing up to ten rounds per phase, then the next day begins fresh &mdash; farm state and memory carry the plan across the boundary. A round has no fixed tool-call cap; the batch is limited by the farm's crew, machinery, cash and storage, not an arbitrary number. When a day's conversation outgrows the model's window, older tool results collapse first, then old rounds fold into summaries, and the newest round is always kept intact.</p>
       <p>One year is the minimum duration, not a hard ceiling. A benchmark run can continue for multiple years, and consequences from earlier years carry over &mdash; soil, debt, animals, machinery, reputation and stored grain all persist. Multi-year runs are for studying compounding; the horizon is declared with each season.</p>
     </div>
     <aside class="card card-border rounded-[1.5rem] bg-base-200/60">
@@ -46,6 +47,8 @@ description: How Farming Bench works - a deterministic multi-year farm simulatio
           <li><strong>365</strong> days &middot; <strong>4</strong> phases &middot; <strong>4</strong> seasons per year</li>
           <li><strong>1+</strong> years per run, consequences carried</li>
           <li><strong>3</strong> interactive phases a day, crew-limited</li>
+          <li><strong>1</strong> agent session per day, reset each day</li>
+          <li>up to <strong>10</strong> rounds per phase &middot; no fixed call cap</li>
           <li><strong>1</strong> immutable system order</li>
           <li><strong>~80</strong> isolated random streams</li>
           <li><strong>1</strong> shared ledger for every cent</li>
@@ -158,21 +161,21 @@ description: How Farming Bench works - a deterministic multi-year farm simulatio
         <span class="pt-0.5 font-mono text-sm font-semibold text-accent">02</span>
         <div class="list-col-grow">
           <h3 class="font-serif text-xl font-semibold">One dispatcher</h3>
-          <p class="mt-1 text-sm text-base-content/70">Guards apply in a fixed order: crew and work-order availability, payload size, unknown tool, availability, bankruptcy, phase, then repeat-failure locks. Batches are transactional and roll back state and transcript together.</p>
+          <p class="mt-1 text-sm text-base-content/70">Guards apply in a fixed order: crew and work-order availability, payload size, unknown tool, availability, bankruptcy, phase, then repeat-failure locks. A round has no fixed call count &mdash; the farm's capacity is the limit &mdash; and batches are transactional, rolling back state and transcript together.</p>
         </div>
       </li>
       <li class="list-row items-start gap-4">
         <span class="pt-0.5 font-mono text-sm font-semibold text-accent">03</span>
         <div class="list-col-grow">
           <h3 class="font-serif text-xl font-semibold">One observation</h3>
-          <p class="mt-1 text-sm text-base-content/70">A compact, state-derived view of the farm: fields, herds, cash, work orders, alerts, deadlines, notices, postings and yesterday's outcome. It is rebuilt every turn and trimmed to the discovered context window.</p>
+          <p class="mt-1 text-sm text-base-content/70">A compact, state-derived view of the farm: fields, herds, cash, work orders, alerts, deadlines, notices, postings and yesterday's outcome. It is rebuilt every turn and trimmed to the discovered context window, while the day's conversation keeps earlier rounds in view until the budget forces them to collapse.</p>
         </div>
       </li>
       <li class="list-row items-start gap-4">
         <span class="pt-0.5 font-mono text-sm font-semibold text-accent">04</span>
         <div class="list-col-grow">
           <h3 class="font-serif text-xl font-semibold">One memory</h3>
-          <p class="mt-1 text-sm text-base-content/70">Seven bounded sections plus a scratchpad and archive, with validated patches. Memory is where a plan survives the context window &mdash; and where a stale plan can quietly rot.</p>
+          <p class="mt-1 text-sm text-base-content/70">Seven bounded sections plus a scratchpad and archive, with validated patches. Memory is where a plan survives the context window and the day boundary &mdash; and where a stale plan can quietly rot.</p>
         </div>
       </li>
     </ol>
