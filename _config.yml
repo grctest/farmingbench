@@ -9,12 +9,10 @@ description: >-
 lang: en
 timezone: UTC
 
-# Set this once the site has a home. Canonical links, Open Graph image URLs
-# and the sitemap use it. Examples:
-#   project site:  url: "https://grctest.github.io"  baseurl: "/farmingbench.github.io"
-#   custom domain: url: "https://farmingbench.com"   baseurl: ""
-url: ""
-baseurl: ""
+# Canonical site URL. The Pages deploy workflow overrides baseurl with the
+# Pages base path; these values keep branch/local builds correct too.
+url: "https://grctest.github.io"
+baseurl: "/farmingbench"
 
 permalink: pretty
 markdown: kramdown

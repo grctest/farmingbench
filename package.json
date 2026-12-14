@@ -6,7 +6,7 @@
   "scripts": {
     "css:build": "tailwindcss -i ./_tailwind/input.css -o ./assets/css/style.css --minify",
     "css:watch": "tailwindcss -i ./_tailwind/input.css -o ./assets/css/style.css --watch",
-    "jekyll:serve": "bundle exec jekyll serve",
+    "jekyll:serve": "bundle exec jekyll serve --baseurl ''",
     "dev": "concurrently -k -n css,jekyll -c yellow,green \"npm:css:watch\" \"npm:jekyll:serve\""
   },
   "devDependencies": {
