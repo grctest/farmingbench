@@ -59,6 +59,7 @@ description: "AI mode puts a model behind the wheel of a full Farming Bench year
         <h3 class="card-title font-serif text-2xl">The AI evaluation</h3>
         <ul class="checklist mt-1">
           <li><strong>Horizon:</strong> at least one 365-day crop year; multi-year runs carry consequences forward</li>
+          <li><strong>Sessions:</strong> 1 day by default; 7, 30, 90 or 365 days when declared</li>
           <li><strong>Agency:</strong> registered tools only, phase-gated</li>
           <li><strong>Providers:</strong> OpenRouter, opencode, Ollama</li>
           <li><strong>Score:</strong> end-of-run farm value</li>
@@ -91,7 +92,7 @@ description: "AI mode puts a model behind the wheel of a full Farming Bench year
         <div class="list-col-grow">
           <h3 class="font-serif text-xl font-semibold">Decide and call</h3>
           <p class="mt-1 text-sm text-base-content/70">Actions go through the tool registry. Morning, afternoon and evening are interactive phases; night is settled by the engine and allows no turns. Work is limited by the farm workers available &mdash; excess demands stay unaddressed until the earlier work orders are finished. A round has no fixed tool-call cap: the farm's crew, machines, cash and storage are the real governors, and batches commit transactionally or roll back whole.</p>
-          <p class="mt-1 text-sm text-base-content/70">A simulated day is one agent session. Morning through night and reflection share one conversation, with up to ten rounds per phase; the next day starts fresh, and the farm state plus the agent's memory carry the plan forward.</p>
+          <p class="mt-1 text-sm text-base-content/70">By default, a simulated day is one agent session. Morning through night and reflection share one conversation, with up to ten rounds per phase; the next session starts fresh, and the farm state plus the agent's memory carry the plan forward. Longer sessions &mdash; 7, 30, 90 or 365 days &mdash; can be declared for models that can hold them.</p>
         </div>
       </li>
       <li class="list-row items-start gap-4">

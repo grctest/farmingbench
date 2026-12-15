@@ -36,7 +36,7 @@ description: How Farming Bench works - a deterministic multi-year farm simulatio
       <h2>The shape of a run</h2>
       <p>A crop year is 365 days. Each day has four phases &mdash; morning, afternoon and evening are interactive, and night settles the books. The clock is absolute across year boundaries, and horizons are expressed in days rather than dates.</p>
       <p>Actions are limited by the farm workers available. Each phase offers work, and excess demands stay unaddressed until the work orders already in front of the crew are finished. The limit is a consequence of the farm, not a fixed allowance, so it is deliberately not published here.</p>
-      <p>A simulated day is one agent session. The conversation runs from morning through night and reflection, allowing up to ten rounds per phase, then the next day begins fresh &mdash; farm state and memory carry the plan across the boundary. A round has no fixed tool-call cap; the batch is limited by the farm's crew, machinery, cash and storage, not an arbitrary number. When a day's conversation outgrows the model's window, older tool results collapse first, then old rounds fold into summaries, and the newest round is always kept intact.</p>
+      <p>By default, a simulated day is one agent session. The conversation runs from morning through night and reflection, allowing up to ten rounds per phase, then the next session begins fresh &mdash; farm state and memory carry the plan across the boundary. A run can declare longer sessions &mdash; 7, 30, 90 or 365 days &mdash; for models that can hold them; when a session's days are done, a new conversation starts with a fresh prompt built from the farm state and the agent's memory. A round has no fixed tool-call cap; the batch is limited by the farm's crew, machinery, cash and storage, not an arbitrary number. When a session's conversation outgrows the model's window, older tool results collapse first, then old rounds fold into summaries, and the newest round is always kept intact.</p>
       <p>One year is the minimum duration, not a hard ceiling. A benchmark run can continue for multiple years, and consequences from earlier years carry over &mdash; soil, debt, animals, machinery, reputation and stored grain all persist. Multi-year runs are for studying compounding; the horizon is declared with each season.</p>
     </div>
     <aside class="card card-border rounded-[1.5rem] bg-base-200/60">
@@ -47,7 +47,7 @@ description: How Farming Bench works - a deterministic multi-year farm simulatio
           <li><strong>365</strong> days &middot; <strong>4</strong> phases &middot; <strong>4</strong> seasons per year</li>
           <li><strong>1+</strong> years per run, consequences carried</li>
           <li><strong>3</strong> interactive phases a day, crew-limited</li>
-          <li><strong>1</strong> agent session per day, reset each day</li>
+          <li><strong>1&ndash;365</strong> days per agent session, declared per run</li>
           <li>up to <strong>10</strong> rounds per phase &middot; no fixed call cap</li>
           <li><strong>1</strong> immutable system order</li>
           <li><strong>~80</strong> isolated random streams</li>

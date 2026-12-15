@@ -123,6 +123,10 @@ marks the active navigation item.
 - Each model gets one run per season. Do not reintroduce median-of-N or a
   minimum number of ranked attempts: a run is at least twelve months, so five
   runs would be sixty months of simulation, and a farmer asks for help once.
+- Session length is a per-run setting: one simulated day is one agent session
+  by default, and a run may declare 7, 30, 90 or 365 days per session. It is
+  recorded with the season and the leaderboard can be filtered by it. Always
+  say "by default"; never claim every day is a separate session.
 - The only run instructions on the site are the dev dashboard:
   `bun install --frozen-lockfile` then `bun run dev`, which serves both the
   Elysia API and the Astro client at <http://127.0.0.1:4310>. Do not add CLI
